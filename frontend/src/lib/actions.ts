@@ -1,3 +1,5 @@
+import { createRequestId } from './requestId';
+
 export type NoticeTone = 'success' | 'info' | 'warning' | 'error';
 
 export interface NoticePayload {
@@ -10,7 +12,7 @@ export interface NoticePayload {
 const NOTICE_EVENT = 'sentinel:notice';
 
 export function notify(message: string, detail?: string, tone: NoticeTone = 'success') {
-  const payload: NoticePayload = { id: crypto.randomUUID(), message, detail, tone };
+  const payload: NoticePayload = { id: createRequestId(), message, detail, tone };
   window.dispatchEvent(new CustomEvent<NoticePayload>(NOTICE_EVENT, { detail: payload }));
 }
 
@@ -21,13 +23,22 @@ export function subscribeNotices(listener: (notice: NoticePayload) => void) {
 }
 
 export function downloadText(filename: string, content: string, type = 'text/plain;charset=utf-8') {
-  const blob = new Blob([content], { type });
+  downloadBlob(filename, new Blob([content], { type }));
+}
+
+export function downloadBlob(filename:string, blob:Blob) {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
   anchor.download = filename;
-  anchor.click();
-  URL.revokeObjectURL(url);
+  anchor.hidden = true;
+  document.body.append(anchor);
+  try { anchor.click(); }
+  finally {
+    anchor.remove();
+    // Safari/WebView may begin consuming the blob after click returns.
+    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  }
   notify('文件已生成', filename, 'success');
 }
 

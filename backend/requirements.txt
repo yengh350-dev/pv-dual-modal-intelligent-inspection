@@ -1,6 +1,7 @@
 fastapi==0.115.11
 pydantic==2.10.6
 uvicorn[standard]==0.34.0
+shapely==2.0.7
 SQLAlchemy==2.0.38
 pydantic-settings==2.8.1
 python-jose[cryptography]==3.4.0

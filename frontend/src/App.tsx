@@ -4,11 +4,11 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import {
   Activity, Bell, Blocks, Bot, BrainCircuit, CheckCircle2, ChevronDown, CircleAlert, CircleHelp, ClipboardCheck, Clock3, ScanSearch,
-  Cpu, Database, FileChartColumn, HardDrive, ImageIcon, Inbox, LayoutDashboard, LockKeyhole, LogOut, MapPinned, Menu,
+  Cpu, Database, FileChartColumn, HardDrive, Inbox, LayoutDashboard, LockKeyhole, LogOut, MapPinned, Menu,
   MonitorUp, Moon, PanelLeftClose, PanelLeftOpen, Plane, RadioTower, RefreshCw, Search, Server, Settings, ShieldCheck, Sparkles, Sun, Users, X
 } from 'lucide-react';
 import { Button, Drawer, IconButton, Status } from './components/ui';
-import { getAnomalies, getSystemReadiness, type SystemReadiness } from './lib/api';
+import { api, getSystemReadiness, type SystemReadiness } from './lib/api';
 import Copilot from './components/Copilot';
 import { notify, subscribeNotices, type NoticePayload } from './lib/actions';
 import { missionProfiles } from './lib/data';
@@ -17,23 +17,19 @@ import LoginPage from './pages/LoginPage';
 import { getIdentity, getWorkspace } from './lib/workspace';
 import CommandPalette from './components/CommandPalette';
 
+const StationScenarios = lazy(() => import('./pages/StationScenarios'));
+const StationEnergy = lazy(() => import('./pages/StationEnergy'));
 const WorkbenchPage = lazy(() => import('./pages/WorkbenchPage'));
 const AnalysisTasksPage = lazy(() => import('./pages/AnalysisTasksPage'));
+const SpatialPlannerPage = lazy(() => import('./pages/SpatialPlannerPage'));
 const MissionsWorkspacePage = lazy(() => import('./pages/MissionsWorkspacePage'));
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
 const CommandCenterPage = lazy(() => import('./pages/CommandCenterPage'));
 const MissionPage = lazy(() => import('./pages/MissionPage'));
-const EvidencePage = lazy(() => import('./pages/EvidencePage'));
-const OperationsPage = lazy(() => import('./pages/OperationsPage'));
-const ResearchPage = lazy(() => import('./pages/ResearchPage'));
+const ResourceWorkspacePage = lazy(() => import('./pages/ResourceWorkspacePage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
 
 const navGroups = [
-  { label: '日常工作', items: [
-    { to: '/dashboard', label: '运维工作台', icon: Inbox },
-    { to: '/anomalies', label: '异常复核', icon: Activity },
-    { to: '/work-orders', label: '运维工单', icon: ClipboardCheck },
-  ]},
   { label: '作业运行', items: [
     { to: '/command-center', label: '指挥大屏', icon: MonitorUp },
     { to: '/overview', label: '场站概览', icon: LayoutDashboard },
@@ -42,21 +38,57 @@ const navGroups = [
   ]},
   { label: '识别处置', items: [
     { to: '/analysis', label: '证据分析队列', icon: ScanSearch },
-    { to: '/evidence', label: '双模态证据', icon: ImageIcon },
+    { to: '/dashboard', label: '运维中心', icon: Inbox },
   ]},
-  { label: '资产成果', items: [
-    { to: '/assets', label: '资产档案', icon: HardDrive },
-    { to: '/reports', label: '报告中心', icon: FileChartColumn },
-  ]},
-  { label: '算法数据', items: [
-    { to: '/models', label: '模型实验', icon: BrainCircuit },
-    { to: '/data', label: '数据管理', icon: Database },
-  ]},
-  { label: '系统管理', items: [
-    { to: '/users', label: '用户与权限', icon: Users },
-    { to: '/settings', label: '集成与设置', icon: Settings },
+  { label: '资源与配置', items: [
+    { to: '/assets', label: '资产与报告', icon: HardDrive },
+    { to: '/data', label: '数据与模型', icon: Database },
+    { to: '/settings', label: '平台设置', icon: Settings },
   ]},
 ];
+
+function ResourceRedirect({ to, view }: { to: string; view?: string }) {
+  const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  if (view) params.set('view', view);
+  return <Navigate to={`${to}${params.size ? `?${params}` : ''}${location.hash}`} replace />;
+}
+
+function DataWorkspaceRoute() {
+  const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  if (params.get('upload') === '1') {
+    params.delete('upload'); params.delete('view'); params.set('submit', '1');
+    return <Navigate to={`/analysis?${params}`} replace />;
+  }
+  return <ResourceWorkspacePage mode="data" />;
+}
+
+function WorkOrdersRedirect() {
+  const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  params.set('queue', 'orders');
+  return <Navigate to={`/dashboard?${params.toString()}#work-orders`} replace />;
+}
+
+function EvidenceRedirect() {
+  const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  params.set('evidence', '1');
+  return <Navigate to={`/overview?${params.toString()}`} replace />;
+}
+
+function AnomaliesRedirect() {
+  const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  params.set('review', '1');
+  if (params.has('event')) {
+    params.set('reviewEvent', params.get('event')!);
+    params.delete('event');
+  }
+  if (params.has('mission')) params.set('reviewMission', params.get('mission')!);
+  return <Navigate to={`/overview?${params.toString()}`} replace />;
+}
 
 function readCollapsedNavGroups() {
   try {
@@ -93,8 +125,6 @@ function SiteEmblem() {
 function AppShell({ onLogout, theme, onThemeChange }: { onLogout: () => void; theme: ColorTheme; onThemeChange: (theme: ColorTheme) => void }) {
   const identity = useQuery({ queryKey: ['identity'], queryFn: getIdentity, retry: false });
   const workspace = useQuery({ queryKey: ['workspace-notices'], queryFn: () => getWorkspace({}), refetchInterval: 60_000, retry: false });
-  const anomalySummary = useQuery({ queryKey: ['workflow-anomalies'], queryFn: getAnomalies });
-  const activeAnomalies = anomalySummary.data?.filter(item => item.status !== '已排除').length;
   const [collapsed, setCollapsed] = useState(false);
   const [mobileNav, setMobileNav] = useState(false);
   const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 640px)').matches);
@@ -146,6 +176,14 @@ function AppShell({ onLogout, theme, onThemeChange }: { onLogout: () => void; th
   const navigate = useNavigate();
   const reduceMotion = useReducedMotion();
   useEffect(() => { setMobileNav(false); setSiteOpen(false); setProfileOpen(false); }, [location.pathname]);
+  const energyParams = new URLSearchParams(location.search);
+  const inEnergy = location.pathname === '/overview' && ['energy','scenarios'].includes(energyParams.get('view')??'');
+  const energySites = useQuery({queryKey:['energy-sites'], enabled:inEnergy,
+    queryFn:async ()=>(await api.get<{data:string[]}>('/energy/sites')).data.data});
+  const availableSites = inEnergy ? energySites.data ?? [] : siteOptions;
+  const requestedEnergySite = energyParams.get('site') || site;
+  const displaySite = inEnergy ? (availableSites.includes(requestedEnergySite) ? requestedEnergySite :
+    energyParams.has('site') ? '选择授权场站' : availableSites[0] ?? '选择授权场站') : site;
   const activeModule = navGroups.flatMap((group) => group.items).find((item) => location.pathname.startsWith(item.to))?.label ?? '平台工作台';
   const activeMission = missionProfiles.find((item) => item.site === site) ?? missionProfiles[0];
 
@@ -228,14 +266,18 @@ function AppShell({ onLogout, theme, onThemeChange }: { onLogout: () => void; th
   };
 
   const changeSite = (nextSite: string) => {
-    if (!siteOptions.includes(nextSite)) return;
+    if (!availableSites.includes(nextSite)) return;
     setSiteOpen(false);
     setProfileOpen(false);
-    if (nextSite === site) {
+    if (nextSite === displaySite) {
       notify('当前已是该场站', `${nextSite} 的任务上下文保持不变`);
       return;
     }
     if (siteSwitchTimer.current !== null) window.clearTimeout(siteSwitchTimer.current);
+    if (inEnergy) {
+      navigate('/overview?' + new URLSearchParams({ view: energyParams.get('view')||'energy', site: nextSite }));
+      return;
+    }
     setSite(nextSite);
     setSiteSwitching(true);
     window.localStorage.setItem('sentinel_active_site', nextSite);
@@ -266,7 +308,7 @@ function AppShell({ onLogout, theme, onThemeChange }: { onLogout: () => void; th
               <div className="nav-group-items" hidden={!collapsed && collapsedNavGroups[group.label]}>
                 {group.items.map(({ to, label, icon: Icon }) => (
                   <NavLink key={to} to={to} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'} title={label}>
-                    <Icon aria-hidden="true" /><span>{label}</span>{to === '/anomalies' && activeAnomalies !== undefined ? <b className="nav-count">{activeAnomalies}</b> : null}
+                    <Icon aria-hidden="true" /><span>{label}</span>
                   </NavLink>
                 ))}
               </div>
@@ -274,7 +316,7 @@ function AppShell({ onLogout, theme, onThemeChange }: { onLogout: () => void; th
           ))}
         </nav>
         <div className="sidebar-footer">
-          <div className="sidebar-popover-anchor"><button className={siteSwitching ? 'site-switch is-syncing' : 'site-switch'} onClick={() => { setSiteOpen((value) => !value); setProfileOpen(false); }} aria-expanded={siteOpen} aria-haspopup="listbox"><SiteEmblem /><span><strong>{site}</strong><small>{siteMetadata[site] ?? '场站资料待完善'}</small></span><ChevronDown /></button>{siteOpen ? <div className="sidebar-popover" role="listbox" aria-label="选择当前场站"><p>切换场站</p>{siteOptions.map((name) => <button key={name} role="option" aria-selected={site === name} className={site === name ? 'active' : ''} onClick={() => changeSite(name)}>{name}</button>)}</div> : null}</div>
+          <div className="sidebar-popover-anchor"><button className={siteSwitching ? 'site-switch is-syncing' : 'site-switch'} onClick={() => { setSiteOpen((value) => !value); setProfileOpen(false); }} aria-expanded={siteOpen} aria-haspopup="listbox"><SiteEmblem /><span><strong>{displaySite}</strong><small>{siteMetadata[displaySite] ?? '场站资料待完善'}</small></span><ChevronDown /></button>{siteOpen ? <div className="sidebar-popover" role="listbox" aria-label="选择当前场站"><p>切换场站</p>{availableSites.map((name) => <button key={name} role="option" aria-selected={displaySite === name} className={displaySite === name ? 'active' : ''} onClick={() => changeSite(name)}>{name}</button>)}</div> : null}</div>
           <div className="sidebar-popover-anchor"><button className="profile-button" onClick={() => { setProfileOpen((value) => !value); setSiteOpen(false); }} aria-expanded={profileOpen}><img className="avatar" src={getAvatar(identity.data?.name ?? '张工')} alt="账号头像" /><span><strong>{identity.data?.name ?? '离线访客'}</strong><small>{identity.data ? ({ admin: '管理员', operator: '运维人员', pilot: '飞行人员', researcher: '研究人员', viewer: '只读用户' }[identity.data.role] ?? identity.data.role) : '仅浏览演示页面'}</small></span><ChevronDown /></button>{profileOpen ? <div className="sidebar-popover profile-menu"><button onClick={() => { navigate('/users'); setProfileOpen(false); }}>账号与权限</button><button onClick={() => { navigate('/settings'); setProfileOpen(false); }}>系统设置</button><button onClick={onLogout}><LogOut />退出登录</button></div> : null}</div>
         </div>
       </aside>
@@ -293,30 +335,29 @@ function AppShell({ onLogout, theme, onThemeChange }: { onLogout: () => void; th
           </div>
         </header>
 
-        <AnimatePresence mode="wait">
-          <motion.div key={location.pathname} className="route-frame" initial={false} animate={{ opacity: 1 }} exit={reduceMotion ? undefined : { opacity: 0.95 }} transition={{ duration: 0.12 }}>
-            <Suspense fallback={<div className="route-loading" role="status">正在载入业务工作区…</div>}>
-              <Routes>
-                <Route path="/command-center" element={<CommandCenterPage activeSite={site} onSiteChange={changeSite} />} />
-                <Route path="/dashboard" element={<WorkbenchPage />} />
-                <Route path="/analysis" element={<AnalysisTasksPage />} />
-                <Route path="/overview" element={<DashboardPage activeSite={site} onSiteChange={changeSite} />} />
-                <Route path="/missions" element={<MissionsWorkspacePage />} />
-                <Route path="/live" element={<MissionPage mode="live" activeSite={site} onSiteChange={changeSite} />} />
-                <Route path="/evidence" element={<EvidencePage />} />
-                <Route path="/anomalies" element={<OperationsPage mode="anomalies" />} />
-                <Route path="/work-orders" element={<OperationsPage mode="work-orders" />} />
-                <Route path="/assets" element={<OperationsPage mode="assets" />} />
-                <Route path="/models" element={<ResearchPage mode="models" />} />
-                <Route path="/reports" element={<ResearchPage mode="reports" />} />
-                <Route path="/data" element={<ResearchPage mode="data" />} />
-                <Route path="/users" element={<AdminPage mode="users" />} />
-                <Route path="/settings" element={<AdminPage mode="settings" />} />
-                <Route path="*" element={<Navigate to="/dashboard" replace />} />
-              </Routes>
-            </Suspense>
-          </motion.div>
-        </AnimatePresence>
+        <div className="route-frame">
+          <Suspense fallback={<div className="route-loading" role="status">正在载入业务工作区…</div>}>
+            <Routes>
+              <Route path="/command-center" element={<CommandCenterPage activeSite={site} onSiteChange={changeSite} />} />
+              <Route path="/dashboard" element={<WorkbenchPage />} />
+              <Route path="/analysis" element={<AnalysisTasksPage />} />
+              <Route path="/overview" element={energyParams.get('view') === 'scenarios' ? <StationScenarios activeSite={site}/> : energyParams.get('view') === 'energy' ? <StationEnergy activeSite={site}/> : <DashboardPage activeSite={site} onSiteChange={changeSite} />} />
+              <Route path="/missions/:id/spatial" element={<SpatialPlannerPage />} />
+              <Route path="/missions" element={<MissionsWorkspacePage />} />
+              <Route path="/live" element={<MissionPage mode="live" activeSite={site} onSiteChange={changeSite} />} />
+              <Route path="/evidence" element={<EvidenceRedirect />} />
+              <Route path="/anomalies" element={<AnomaliesRedirect />} />
+              <Route path="/work-orders" element={<WorkOrdersRedirect />} />
+              <Route path="/assets" element={<ResourceWorkspacePage mode="assets" />} />
+              <Route path="/models" element={<ResourceRedirect to="/data" view="models" />} />
+              <Route path="/reports" element={<ResourceRedirect to="/assets" view="reports" />} />
+              <Route path="/data" element={<DataWorkspaceRoute />} />
+              <Route path="/users" element={<ResourceRedirect to="/settings" view="access" />} />
+              <Route path="/settings" element={<AdminPage />} />
+              <Route path="*" element={<Navigate to="/dashboard" replace />} />
+            </Routes>
+          </Suspense>
+        </div>
       </main>
 
       <Copilot open={copilotOpen} onClose={() => setCopilotOpen(false)} context={{

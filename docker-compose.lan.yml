@@ -1,0 +1,22 @@
+# Local Mac profile: reuse the project's native Python runtime and built frontend.
+services:
+  srs:
+    image: ossrs/srs:6
+    command: ["./objs/srs", "-c", "conf/sentinel.conf"]
+    ports:
+      - "${MEDIA_BIND_IP:-127.0.0.1}:${MEDIA_RTMP_PORT:-1935}:1935"
+    volumes:
+      - ./.air3-lan/srs.conf:/usr/local/srs/conf/sentinel.conf:ro
+    tmpfs:
+      - /usr/local/srs/objs/nginx/html/live:size=128m
+    restart: unless-stopped
+  web:
+    image: nginx:1.27-alpine
+    ports:
+      - "${MEDIA_BIND_IP:-127.0.0.1}:8080:80"
+    volumes:
+      - ./.air3-lan/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./frontend/dist:/usr/share/nginx/html:ro
+    depends_on:
+      - srs
+    restart: unless-stopped

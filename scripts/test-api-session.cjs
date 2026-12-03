@@ -12,12 +12,20 @@ const axios = localRequire('axios');
 const source = fs.readFileSync(path.resolve(__dirname, '../frontend/src/lib/api.ts'), 'utf8')
   .replace('import.meta.env.VITE_API_BASE_URL', 'undefined');
 
+function requestIdModule(cryptoProvider = webcrypto) {
+  const source = fs.readFileSync(path.resolve(__dirname, '../frontend/src/lib/requestId.ts'), 'utf8');
+  const module = { exports: {} };
+  const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+  vm.runInNewContext(compiled, {module, exports: module.exports, crypto: cryptoProvider});
+  return module.exports;
+}
+
 function harness() {
   const values = new Map([['sentinel_access_token', 'old-token'], ['sentinel_refresh_token', 'refresh'], ['sentinel_demo_session', 'true']]);
   const events = [];
   const module = { exports: {} };
   const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true } }).outputText;
-  vm.runInNewContext(compiled, { module, exports: module.exports, require: localRequire, crypto: webcrypto,
+  vm.runInNewContext(compiled, { module, exports: module.exports, require: name => name === './requestId' ? requestIdModule() : localRequire(name), crypto: webcrypto,
     CustomEvent: class { constructor(type) { this.type = type; } },
     window: { sessionStorage: { getItem: key => values.get(key) ?? null, removeItem: key => values.delete(key) },
       dispatchEvent: event => events.push(event.type) } });
@@ -34,6 +42,18 @@ test('current-session 401 clears credentials and authenticated marker once', asy
   await assert.rejects(api.get('/workspace'));
   assert.equal(values.size, 0);
   assert.deepEqual(events, ['sentinel:auth-expired']);
+});
+
+test('LAN HTTP without randomUUID generates distinct cryptographic v4 identifiers', () => {
+  const {createRequestId} = requestIdModule({getRandomValues: values => webcrypto.getRandomValues(values)});
+  const ids = Array.from({length: 1000}, () => createRequestId());
+  assert.equal(new Set(ids).size, ids.length);
+  for (const id of ids) assert.match(id, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+});
+
+test('secure contexts retain native UUID generation', () => {
+  const {createRequestId} = requestIdModule({randomUUID: () => 'native-id'});
+  assert.equal(createRequestId(), 'native-id');
 });
 
 test('late 401 from a previous token preserves a fresh login', async () => {

@@ -1,0 +1,284 @@
+{
+  "createdAt": "2026-10-10T22:17:14.456909+00:00",
+  "sourceModelId": "sentinel_thermal_yolo11n_precision_v2",
+  "sourceWeightsSha256": "d7f7ecff0192fd9cbfb360926eecf8db38cfbb5e3359dc01d61bc3fbc2050ae2",
+  "sourceDataYamlSha256": "1d58e9b140ccfc2fdedc0860a9c6c96c1ac8ca6210fcfc8e5e27fd299e419833",
+  "dataset": {
+    "yamlSha256": "2e9bfe084a8ec66672c6766c4ec66f488901b28b65085c9365621547bab9268a",
+    "splitSha256": {
+      "train": "66bcc649dcd6ff1a5b84937560f35c6268b61002e151b7fee68287571a6ed710",
+      "val": "a1e4e5f98bb48f2aca3db70c72573f53d9bafad1ddf4a19ccbe3b7bf82a9f990",
+      "test": "a7f7ff3c86cfb8bf0ced1fb0c72be967248e579b195745ab622f005828f15568"
+    },
+    "imageCounts": {
+      "train": 1148,
+      "val": 140,
+      "test": 140
+    },
+    "frameGroupSize": 10,
+    "overlapChecked": true,
+    "labels": {
+      "train": {
+        "classBoxes": {
+          "GB": 182,
+          "hotspot": 2498,
+          "PID": 257,
+          "diode": 356,
+          "zhedang": 170
+        },
+        "boxSizeCounts": {
+          "smallBelow32Squared": 2945,
+          "mediumBelow96Squared": 493,
+          "large": 25
+        }
+      },
+      "val": {
+        "classBoxes": {
+          "GB": 22,
+          "hotspot": 273,
+          "PID": 38,
+          "diode": 43,
+          "zhedang": 22
+        },
+        "boxSizeCounts": {
+          "smallBelow32Squared": 342,
+          "mediumBelow96Squared": 56,
+          "large": 0
+        }
+      },
+      "test": {
+        "classBoxes": {
+          "GB": 21,
+          "hotspot": 291,
+          "PID": 41,
+          "diode": 51,
+          "zhedang": 22
+        },
+        "boxSizeCounts": {
+          "smallBelow32Squared": 355,
+          "mediumBelow96Squared": 68,
+          "large": 3
+        }
+      }
+    },
+    "adjacentGroupCounts": {
+      "train/val": 16,
+      "train/test": 21,
+      "val/test": 4
+    },
+    "generalizationBoundary": "Frame groups are disjoint, not guaranteed independent flights or sites. Neighboring groups may remain correlated."
+  },
+  "gate": {
+    "minimumMap95Gain": 0.005,
+    "minimumHotspotRecallGain": 0.05,
+    "maximumHotspotPrecisionLoss": 0.02,
+    "maximumOtherClassLoss": 0.05,
+    "maximumLatencyRatio": 5.0
+  },
+  "epochs": 8,
+  "settings": {
+    "imgsz": 640,
+    "lr0": 0.0001,
+    "seed": 20261011,
+    "freeze": 0,
+    "mosaic": 0,
+    "hsv_h": 0,
+    "hsv_s": 0
+  },
+  "defaultRuntimeChanged": false,
+  "fieldValidated": false,
+  "deploymentEligible": false,
+  "policy": "Best epoch from validation. Freeze one candidate before test. Reject deployment if fixed acceptance gate fails. Preserve source and every rejected candidate.",
+  "candidateWeightsSha256": "ec0b21cad0612b218a77fada6e0d59fc1d7e58a25ff2b7367645ca9444bbef10",
+  "validation": [
+    {
+      "id": "deployed_native",
+      "imageSize": 416,
+      "augment": false,
+      "iou": 0.7,
+      "split": "val",
+      "precision": 0.8279673963725763,
+      "recall": 0.5639226572507402,
+      "map50": 0.6269172844512532,
+      "map50_95": 0.28237821528235335,
+      "perClass": {
+        "GB": {
+          "precision": 0.9134893085468517,
+          "recall": 0.6363636363636364,
+          "map50": 0.685055179626043,
+          "map50_95": 0.3469007056660273
+        },
+        "hotspot": {
+          "precision": 0.7612084987842143,
+          "recall": 0.7006080564773578,
+          "map50": 0.7290856941571726,
+          "map50_95": 0.20078543588749312
+        },
+        "PID": {
+          "precision": 0.7317160819527432,
+          "recall": 0.6052631578947368,
+          "map50": 0.7410132581124742,
+          "map50_95": 0.4103026978950811
+        },
+        "diode": {
+          "precision": 0.8571635793500235,
+          "recall": 0.6046511627906976,
+          "map50": 0.685702262733535,
+          "map50_95": 0.367468793032759
+        },
+        "zhedang": {
+          "precision": 0.876259513229049,
+          "recall": 0.2727272727272727,
+          "map50": 0.2937300276270406,
+          "map50_95": 0.08643344393040604
+        }
+      },
+      "recommendedConfidence": 0.4014014014014014,
+      "speedMs": {
+        "preprocess": 0.04958094999908878,
+        "inference": 7.250554171429258,
+        "loss": 6.099285688573479e-05,
+        "postprocess": 0.10364434285829054
+      },
+      "elapsedSeconds": 1.32
+    },
+    {
+      "id": "trained_native640",
+      "imageSize": 640,
+      "augment": false,
+      "iou": 0.7,
+      "split": "val",
+      "precision": 0.7128683264058007,
+      "recall": 0.5674076637356931,
+      "map50": 0.6020064342323742,
+      "map50_95": 0.27459298927874864,
+      "perClass": {
+        "GB": {
+          "precision": 0.9142208486724867,
+          "recall": 0.5454545454545454,
+          "map50": 0.6202399223370766,
+          "map50_95": 0.3106744110992715
+        },
+        "hotspot": {
+          "precision": 0.7555887244516896,
+          "recall": 0.7289377289377289,
+          "map50": 0.7189739644444939,
+          "map50_95": 0.19159968984013379
+        },
+        "PID": {
+          "precision": 0.6485462043305902,
+          "recall": 0.6842105263157895,
+          "map50": 0.6897668228689969,
+          "map50_95": 0.38246405615886625
+        },
+        "diode": {
+          "precision": 0.7754821866776017,
+          "recall": 0.6511627906976745,
+          "map50": 0.6886551821644651,
+          "map50_95": 0.3939561239713954
+        },
+        "zhedang": {
+          "precision": 0.4705036678966356,
+          "recall": 0.22727272727272727,
+          "map50": 0.29239627934683876,
+          "map50_95": 0.09427066532407635
+        }
+      },
+      "recommendedConfidence": 0.3083083083083083,
+      "speedMs": {
+        "preprocess": 0.1154163642866024,
+        "inference": 14.385003564284814,
+        "loss": 6.40000004230907e-05,
+        "postprocess": 0.11689911428577812
+      },
+      "elapsedSeconds": 2.32
+    }
+  ],
+  "validationOperatingPoint": [
+    {
+      "images": 140,
+      "confidence": 0.4,
+      "counts": {
+        "GB": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 8,
+          "precision": 0.9333333333333333,
+          "recall": 0.6363636363636364
+        },
+        "hotspot": {
+          "tp": 180,
+          "fp": 55,
+          "fn": 93,
+          "precision": 0.7659574468085106,
+          "recall": 0.6593406593406593
+        },
+        "PID": {
+          "tp": 23,
+          "fp": 7,
+          "fn": 15,
+          "precision": 0.7666666666666667,
+          "recall": 0.6052631578947368
+        },
+        "diode": {
+          "tp": 26,
+          "fp": 2,
+          "fn": 17,
+          "precision": 0.9285714285714286,
+          "recall": 0.6046511627906976
+        },
+        "zhedang": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 16,
+          "precision": 1.0,
+          "recall": 0.2727272727272727
+        }
+      },
+      "p95Ms": 26.36638330000096
+    },
+    {
+      "images": 140,
+      "confidence": 0.4,
+      "counts": {
+        "GB": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 12,
+          "precision": 1.0,
+          "recall": 0.45454545454545453
+        },
+        "hotspot": {
+          "tp": 123,
+          "fp": 30,
+          "fn": 150,
+          "precision": 0.803921568627451,
+          "recall": 0.45054945054945056
+        },
+        "PID": {
+          "tp": 22,
+          "fp": 7,
+          "fn": 16,
+          "precision": 0.7586206896551724,
+          "recall": 0.5789473684210527
+        },
+        "diode": {
+          "tp": 26,
+          "fp": 3,
+          "fn": 17,
+          "precision": 0.896551724137931,
+          "recall": 0.6046511627906976
+        },
+        "zhedang": {
+          "tp": 4,
+          "fp": 3,
+          "fn": 18,
+          "precision": 0.5714285714285714,
+          "recall": 0.18181818181818182
+        }
+      },
+      "p95Ms": 38.21821640004828
+    }
+  ],
+  "validationEligible": false
+}

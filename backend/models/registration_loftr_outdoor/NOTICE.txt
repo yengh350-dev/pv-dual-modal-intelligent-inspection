@@ -1,0 +1,45 @@
+LoFTR: Detector-Free Local Feature Matching with Transformers (CVPR 2021)
+Jiaming Sun, Zehong Shen, Yuang Wang, Hujun Bao, Xiaowei Zhou.
+Original project: https://github.com/zju3dv/LoFTR (Apache-2.0).
+Inference implementation: Kornia 0.7.3 (Apache-2.0); no upstream evaluation
+utilities from SuperGlue are included by this application.
+Kornia maintainer clarification: https://github.com/kornia/kornia/discussions/2646
+
+Weights fetched from the URL distributed in Kornia's LoFTR implementation:
+https://cmp.felk.cvut.cz/~mishkdmy/models/loftr_outdoor.ckpt
+Official Kornia weights model card (license metadata: MIT):
+https://huggingface.co/kornia/loftr/blob/main/README.md
+The manifest records the local artifact hash and its provenance. It does not
+claim a separately published checksum was verified.
+
+The application wrapper is new code. It changes no model weights. It adds
+local-only loading, checksum verification, CPU execution, bounded input size,
+fixed score filtering and image-edge normalized candidate coordinates.
+It does not perform or accept registration and does not expose probabilities.
+
+Runtime contract (loftr-cpu-1.1.0):
+- learned_identity() returns the complete local identity dictionary or None,
+  without importing/loading torch or kornia and without network access.
+- learned_matches(gray0, gray1) returns normalized float64 Nx2 point pairs and
+  JSON metrics, or raises LearnedRegistrationUnavailable with a public reason.
+- Verify identity at enqueue/execution. A None queue snapshot keeps this
+  optional provider disabled for that request. The caller owns this policy.
+- Every inference verifies the current checkpoint SHA256 and manifest digest
+  before AND after inference, including when the model is cached.
+- Model scores >= 0.5 select candidates; the caller retains its geometry gates.
+- No Torch global thread settings are modified. Maximum working side is 640;
+  maximum returned correspondences is 6400. Execution is serialized on CPU.
+
+Evaluation boundary:
+Eight public DM-PV same-ID pairs, canonical percentile grayscale input: seven
+passed the unchanged automatic geometry gate; 001793 remained rejected.
+Six far-ID negatives, six adjacent crossed-ID tests and four other controls
+were rejected. Adjacent frames may physically overlap and are stress cases,
+not guaranteed non-overlap truth. The fitting RMSE is not independent accuracy.
+Approximate agent-held-out panel landmarks on 000075/76/77 give RMSE 2.07,
+2.08 and 2.32 original thermal pixels; these are not publisher ground truth
+and cover a narrow panel strip only. Keep human overlay review and manual ROI
+fallback. Do not switch preprocessing per pair to obtain acceptance.
+
+Retain these notices and the included licenses when distributing this artifact.
+The public DM-PV test images are not bundled with this model artifact.

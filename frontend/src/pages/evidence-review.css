@@ -1,0 +1,31 @@
+.evidence-page .review-brief {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:16px 24px; padding:clamp(18px,2.5vw,32px); margin:0 0 12px;
+  color:#f6f9ff; border:1px solid #344863; border-radius:10px;
+  background:linear-gradient(96deg,rgba(17,32,53,.98) 8%,rgba(23,42,65,.92) 42%,rgba(24,46,70,.67) 100%),
+    url('/assets/scenes/array.webp') center 58% / cover,#1b2b41;
+}
+.review-brief-copy {min-width:0}
+.review-brief-copy > span {color:#b8d6fc; font-size:13px; font-weight:650}
+.review-brief-copy h2 {margin:6px 0 8px; color:#fff; font-size:clamp(20px,2.25vw,29px); line-height:1.22}
+.review-brief-copy p,.review-brief-actions {display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; margin:0}
+.review-brief-copy p {font-size:13px; color:#e1ecfa}
+.review-brief-copy code {font:inherit; font-variant-numeric:tabular-nums}
+.review-brief-actions button {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:42px;
+  padding:9px 14px; border:1px solid #ccdaea; border-radius:6px; background:#e9f3ff; color:#193d65;
+  font:inherit; font-weight:650; cursor:pointer}
+.review-brief-actions button + button {color:#f4f8ff; border-color:#9ab0ca; background:#263b54}
+.review-brief-actions button:hover {background:#fff; color:#163657}
+.review-brief-actions button:focus-visible {outline:3px solid #f8c559; outline-offset:3px}
+.review-brief-actions svg {width:17px;height:17px}
+.evidence-page .evidence-overview .evidence-context {grid-template-columns:repeat(4,minmax(0,1fr)) auto}
+.evidence-page .workorder-draft p[role=alert],.evidence-inspector p[role=alert] {
+  border-inline-start:3px solid var(--danger,#b93c32); padding:8px 12px; color:var(--ink); background:var(--surface);
+}
+@media(max-width:720px) {
+  .evidence-page .review-brief {gap:14px;padding:16px}
+  .review-brief-actions {width:100%;gap:8px}
+  .review-brief-actions button {flex:1 1 125px}
+  .evidence-page .evidence-overview .evidence-context {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .evidence-page .playback-bar {flex-wrap:wrap}
+}

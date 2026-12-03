@@ -4,13 +4,34 @@ import json
 import hashlib
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 from PIL import Image
 
-from app.model_runtime import BASELINE_ID, PRECISION_ID, model_manifest, predict_image, select_active_model
+from app.model_runtime import BASELINE_ID, PRECISION_ID, model_manifest, predict_image, select_active_model, ModelRuntimeUnavailable
 
 
 class ModelRuntimeTests(unittest.TestCase):
+    def test_invalid_artifact_is_not_reported_as_runtime_ready(self):
+        with patch("app.model_runtime.model_identity", side_effect=ModelRuntimeUnavailable("invalid")):
+            artifact = model_manifest()["artifact"]
+        self.assertFalse(artifact["runtimeReady"])
+        self.assertFalse(artifact["integrityVerified"])
+
+    def test_unreadable_card_and_dataset_have_no_invented_counts(self):
+        with patch("app.model_runtime._manifest_json", return_value={}), patch("app.model_runtime.model_identity", side_effect=ModelRuntimeUnavailable("invalid")):
+            manifest = model_manifest()
+        self.assertEqual(manifest["dataset"]["splits"], {})
+        self.assertEqual(manifest["dataset"]["usableImages"], 0)
+        self.assertFalse(manifest["artifact"]["runtimeReady"])
+
+    def test_malformed_dataset_summaries_do_not_crash_readiness(self):
+        for dataset in ({"splits": []}, {"splits": {"test": None}, "duplicate_images": None}):
+            with patch("app.model_runtime._manifest_json", return_value=dataset), patch("app.model_runtime.model_identity", side_effect=ModelRuntimeUnavailable("invalid")):
+                manifest = model_manifest()
+            self.assertEqual(manifest["dataset"]["splits"], {})
+            self.assertEqual(manifest["dataset"]["duplicatesRemoved"], 0)
+
     def test_manifest_exposes_reproducible_metrics_and_boundary(self):
         manifest = model_manifest()
         self.assertEqual(manifest["model"]["model_id"], "sentinel_thermal_yolo11n_precision_v2")

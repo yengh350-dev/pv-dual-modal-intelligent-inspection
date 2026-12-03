@@ -1,0 +1,14 @@
+Observed 2026-11-08 at the official Kornia model repository:
+https://huggingface.co/kornia/loftr/blob/main/README.md
+
+Model-card metadata: license: mit
+Title: kornia/loftr
+Description: pretrained LoFTR weights for kornia.feature.LoFTR.
+Outdoor training dataset: MegaDepth.
+Named outdoor artifact: loftr_outdoor.ckpt.
+Original project: https://github.com/zju3dv/LoFTR
+
+This records the publisher's model-card license declaration, not a separately
+published cryptographic checksum. This package's binary was downloaded from
+the original URL embedded in Kornia v0.7.3 and hashed locally, as detailed in
+manifest.json. Original LoFTR and Kornia source licenses are included verbatim.

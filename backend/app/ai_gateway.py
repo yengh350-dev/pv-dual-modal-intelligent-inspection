@@ -173,6 +173,7 @@ async def chat_with_provider(
     except httpx.HTTPStatusError as exc:
         status = exc.response.status_code
         reason = ("服务端密钥或模型权限无效" if status in {401, 403}
+                  else "模型账户余额不足，请在提供商控制台充值后重试" if status == 402
                   else "请求额度或频率受限，请稍后重试" if status == 429
                   else "模型服务异常，请检查服务配置")
         raise ProviderUnavailable(f"{provider.label}：{reason}") from exc

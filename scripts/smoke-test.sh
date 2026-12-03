@@ -64,6 +64,6 @@ curl --fail --silent --show-error \
   -X POST "$API_URL/api/v1/ai/chat" \
   -H "$AUTH_HEADER" \
   -H 'Content-Type: application/json' \
-  -d '{"message":"解释热斑复核重点","context":{"eventId":"EVT-240905-018"}}' >/dev/null
+  -d '{"provider":"demo","message":"解释热斑复核重点","context":{"eventId":"EVT-240905-018"}}' >/dev/null
 
 echo "Sentinel RGBT smoke test passed."

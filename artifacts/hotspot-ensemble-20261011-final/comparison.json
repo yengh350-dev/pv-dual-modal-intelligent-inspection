@@ -1,0 +1,116 @@
+{
+  "primary": {
+    "modelId": "sentinel_thermal_yolo11n_precision_v2",
+    "weightsSha256": "d7f7ecff0192fd9cbfb360926eecf8db38cfbb5e3359dc01d61bc3fbc2050ae2",
+    "modelCardSha256": "8e9412e4b271e3e789d0781dd74b8ff06b6deb9e43f5487c2f8329b9eeafb457",
+    "imageSize": 416
+  },
+  "secondaryWeightsSha256": "ec0b21cad0612b218a77fada6e0d59fc1d7e58a25ff2b7367645ca9444bbef10",
+  "policy": {
+    "confidence": 0.4,
+    "primarySize": 416,
+    "secondarySize": 640,
+    "extraClass": "hotspot",
+    "mergeIoU": 0.5,
+    "maxDetections": 300,
+    "scoreAveraging": false
+  },
+  "gate": {
+    "minimumHotspotRecallGain": 0.05,
+    "maximumHotspotPrecisionLoss": 0.02,
+    "minimumHotspotPrecision": 0.7,
+    "maximumLatencyRatio": 12.0,
+    "otherClassesMustNotRegress": true
+  },
+  "defaultRuntimeChanged": false,
+  "fieldValidated": false,
+  "deploymentEligible": false,
+  "policySha256": "1fcc84f652d7b42237b8958b2b4b8a12f83c6b12c7d89baeabb966e992f51e2f",
+  "validation": {
+    "images": 140,
+    "fingerprint": "a1e4e5f98bb48f2aca3db70c72573f53d9bafad1ddf4a19ccbe3b7bf82a9f990",
+    "profiles": {
+      "precision": {
+        "counts": {
+          "GB": {
+            "tp": 14,
+            "fp": 1,
+            "fn": 8,
+            "precision": 0.9333333333333333,
+            "recall": 0.6363636363636364
+          },
+          "hotspot": {
+            "tp": 180,
+            "fp": 55,
+            "fn": 93,
+            "precision": 0.7659574468085106,
+            "recall": 0.6593406593406593
+          },
+          "PID": {
+            "tp": 23,
+            "fp": 7,
+            "fn": 15,
+            "precision": 0.7666666666666667,
+            "recall": 0.6052631578947368
+          },
+          "diode": {
+            "tp": 26,
+            "fp": 2,
+            "fn": 17,
+            "precision": 0.9285714285714286,
+            "recall": 0.6046511627906976
+          },
+          "zhedang": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 16,
+            "precision": 1.0,
+            "recall": 0.2727272727272727
+          }
+        },
+        "p95Ms": 21.08630450000013
+      },
+      "hotspot_ensemble": {
+        "counts": {
+          "GB": {
+            "tp": 14,
+            "fp": 1,
+            "fn": 8,
+            "precision": 0.9333333333333333,
+            "recall": 0.6363636363636364
+          },
+          "hotspot": {
+            "tp": 180,
+            "fp": 61,
+            "fn": 93,
+            "precision": 0.7468879668049793,
+            "recall": 0.6593406593406593
+          },
+          "PID": {
+            "tp": 23,
+            "fp": 7,
+            "fn": 15,
+            "precision": 0.7666666666666667,
+            "recall": 0.6052631578947368
+          },
+          "diode": {
+            "tp": 26,
+            "fp": 2,
+            "fn": 17,
+            "precision": 0.9285714285714286,
+            "recall": 0.6046511627906976
+          },
+          "zhedang": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 16,
+            "precision": 1.0,
+            "recall": 0.2727272727272727
+          }
+        },
+        "p95Ms": 44.16722979999985
+      }
+    }
+  },
+  "validationEligible": false
+}

@@ -1,5 +1,41 @@
 from copy import deepcopy
 from fastapi import HTTPException
+from sqlalchemy import func, select, true
+
+from .mission_access import visible_mission
+from .models import ScenarioPlan, EnergyMember, EnergyCase, EnergyStation, Anomaly, CandidateOrder, LiveObservation, Mission, WorkOrder
+
+
+def visible_order(user):
+    if user.role == "admin":
+        return true()
+    granted = select(EnergyMember.station_id).where(EnergyMember.user_id == user.id)
+    private = select(EnergyCase.id).where(EnergyCase.work_order_id == WorkOrder.id,
+        EnergyCase.station_id.not_in(granted)).correlate(WorkOrder)
+    scene = select(ScenarioPlan.id).where(ScenarioPlan.work_order_id == WorkOrder.id,
+        ScenarioPlan.station_id.not_in(granted)).correlate(WorkOrder)
+    legacy_frame = select(LiveObservation.id).where(LiveObservation.work_order_id == WorkOrder.id,
+        ~visible_mission(LiveObservation.mission_id, user)).correlate(WorkOrder)
+    candidate = select(CandidateOrder.work_order_id).join(LiveObservation,
+        CandidateOrder.observation_id == LiveObservation.id).where(CandidateOrder.work_order_id == WorkOrder.id,
+        ~visible_mission(LiveObservation.mission_id, user)).correlate(WorkOrder)
+    return ~private.exists() & ~scene.exists() & ~legacy_frame.exists() & ~candidate.exists()
+
+
+def orders_with_site(site=None):
+    # UNION also collapses the first indexed order's legacy compatibility link.
+    evidence = select(LiveObservation.work_order_id.label("order_id"), LiveObservation.mission_id).where(
+        LiveObservation.work_order_id.is_not(None)).union(
+        select(CandidateOrder.work_order_id, LiveObservation.mission_id).join(
+            LiveObservation, CandidateOrder.observation_id == LiveObservation.id)).subquery()
+    station_name = func.coalesce(Mission.site, EnergyStation.name)
+    query = select(WorkOrder, station_name.label("site")).outerjoin(Anomaly, WorkOrder.anomaly_id == Anomaly.id).outerjoin(
+        evidence, evidence.c.order_id == WorkOrder.id).outerjoin(
+        Mission, Mission.id == func.coalesce(Anomaly.mission_id, evidence.c.mission_id))
+    query = query.outerjoin(EnergyCase, EnergyCase.work_order_id == WorkOrder.id).outerjoin(
+        ScenarioPlan, ScenarioPlan.work_order_id == WorkOrder.id).outerjoin(
+        EnergyStation, EnergyStation.id == func.coalesce(EnergyCase.station_id, ScenarioPlan.station_id))
+    return query.where(station_name == site) if site else query
 
 
 def default_details():

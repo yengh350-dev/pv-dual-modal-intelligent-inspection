@@ -1,0 +1,51 @@
+{
+  "taskId": "56e49c53-add2-408b-8d10-ffef2f65e396",
+  "missionId": "MSN-261011-B5C0BA",
+  "observationId": "OBS-dd23e950447d44f18191",
+  "workOrderId": "WO-261010-816A10",
+  "state": "succeeded",
+  "count": 1,
+  "weightsSha256": "d7f7ecff0192fd9cbfb360926eecf8db38cfbb5e3359dc01d61bc3fbc2050ae2",
+  "timing": {
+    "queueWaitMs": 306.37,
+    "submissionToAttemptStartMs": 306.37,
+    "processingMs": 2819.42,
+    "associationMs": 0.28,
+    "measurementBoundary": "Worker processing excludes publication commit and network transfer."
+  },
+  "runtimeTiming": {
+    "integrityAndDecodeMs": 32.23,
+    "artifactValidationMs": 0.53,
+    "modelCallMs": 2784.94,
+    "includesNetworkTransfer": false
+  },
+  "queue": {
+    "checkedAt": "2026-10-10T23:12:15.223744+00:00",
+    "states": {
+      "succeeded": 4
+    },
+    "active": 0,
+    "oldestQueuedSeconds": 0.0,
+    "expiredLeases": 0,
+    "capacity": {
+      "global": 32,
+      "perActor": 8
+    },
+    "admissionScope": "database_transaction",
+    "inferenceScope": "single_process",
+    "overdue": false
+  },
+  "checks": [
+    "enqueue",
+    "idempotent submission",
+    "real inference",
+    "image hash",
+    "native profile",
+    "review to work order",
+    "idempotent dispatch",
+    "versioned export",
+    "queue admission metrics",
+    "stage latency boundaries"
+  ],
+  "boundary": "本地演示库测试；无真实飞行、温度或位置结论。"
+}

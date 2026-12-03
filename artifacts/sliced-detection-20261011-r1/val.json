@@ -1,0 +1,9191 @@
+{
+  "images": 140,
+  "fingerprint": "a1e4e5f98bb48f2aca3db70c72573f53d9bafad1ddf4a19ccbe3b7bf82a9f990",
+  "warmupMs": 3093.97,
+  "profiles": {
+    "precision": {
+      "counts": {
+        "GB": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 8,
+          "precision": 0.9333333333333333,
+          "recall": 0.6363636363636364
+        },
+        "hotspot": {
+          "tp": 180,
+          "fp": 55,
+          "fn": 93,
+          "precision": 0.7659574468085106,
+          "recall": 0.6593406593406593
+        },
+        "PID": {
+          "tp": 23,
+          "fp": 7,
+          "fn": 15,
+          "precision": 0.7666666666666667,
+          "recall": 0.6052631578947368
+        },
+        "diode": {
+          "tp": 26,
+          "fp": 2,
+          "fn": 17,
+          "precision": 0.9285714285714286,
+          "recall": 0.6046511627906976
+        },
+        "zhedang": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 16,
+          "precision": 1.0,
+          "recall": 0.2727272727272727
+        }
+      },
+      "p50Ms": 19.730666499999217,
+      "p95Ms": 21.312998199999722
+    },
+    "precision_sliced": {
+      "counts": {
+        "GB": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 8,
+          "precision": 0.9333333333333333,
+          "recall": 0.6363636363636364
+        },
+        "hotspot": {
+          "tp": 182,
+          "fp": 153,
+          "fn": 91,
+          "precision": 0.5432835820895522,
+          "recall": 0.6666666666666666
+        },
+        "PID": {
+          "tp": 23,
+          "fp": 7,
+          "fn": 15,
+          "precision": 0.7666666666666667,
+          "recall": 0.6052631578947368
+        },
+        "diode": {
+          "tp": 26,
+          "fp": 2,
+          "fn": 17,
+          "precision": 0.9285714285714286,
+          "recall": 0.6046511627906976
+        },
+        "zhedang": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 16,
+          "precision": 1.0,
+          "recall": 0.2727272727272727
+        }
+      },
+      "p50Ms": 101.47452049999828,
+      "p95Ms": 105.4423294999999
+    }
+  },
+  "cases": [
+    {
+      "image": "000001.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "000002.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 2,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 5
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 2,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 6
+        }
+      }
+    },
+    {
+      "image": "000003.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 2,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "000004.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000005.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000006.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "000007.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000008.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000009.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 2,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 2,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000010.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 0
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 0
+        }
+      }
+    },
+    {
+      "image": "000211.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 3
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000212.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 4,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "candidateBoxes": 5
+        }
+      }
+    },
+    {
+      "image": "000213.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000214.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 2
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 2
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 6
+        }
+      }
+    },
+    {
+      "image": "000215.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 2
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 5
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 3,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 2
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 7
+        }
+      }
+    },
+    {
+      "image": "000216.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 7
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 3,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 10
+        }
+      }
+    },
+    {
+      "image": "000217.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 4,
+              "fp": 1,
+              "fn": 4
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 5
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 5,
+              "fp": 2,
+              "fn": 3
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 7
+        }
+      }
+    },
+    {
+      "image": "000218.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 2,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000219.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 4,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 5
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 3,
+              "fn": 3
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 5
+        }
+      }
+    },
+    {
+      "image": "000220.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 5
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 3,
+              "fn": 3
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 5
+        }
+      }
+    },
+    {
+      "image": "000261.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000262.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000263.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000264.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 3
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "000265.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000266.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000267.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000268.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 1
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 1
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000269.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 1
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 1
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000270.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 5
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 5
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 5,
+              "fp": 4,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 13
+        }
+      }
+    },
+    {
+      "image": "000321.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 2,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000322.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000323.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000324.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000325.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 2,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000326.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000327.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000328.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000329.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000330.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000471.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000472.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000473.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000474.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000475.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 0
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000476.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000477.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000478.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000479.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000480.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000481.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000482.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000483.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000484.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000485.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000486.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000487.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "zhedang": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "zhedang": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000488.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "zhedang": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "zhedang": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000489.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000490.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000601.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000602.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 2,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000603.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000604.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000605.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000606.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 2,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000607.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000608.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000609.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 2,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 5
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 2,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 5
+        }
+      }
+    },
+    {
+      "image": "000610.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 2,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 5
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 4,
+              "fp": 2,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 6
+        }
+      }
+    },
+    {
+      "image": "000771.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 0
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 0
+        }
+      }
+    },
+    {
+      "image": "000772.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000773.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 0
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 0
+        }
+      }
+    },
+    {
+      "image": "000774.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 2,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "000775.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 2,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 2,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "000776.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 2,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 2,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "000777.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "000778.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "000779.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "000780.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "000811.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000812.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000813.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 2,
+              "fn": 3
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "000814.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "000815.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "000816.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000817.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000818.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 7
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 7
+        }
+      }
+    },
+    {
+      "image": "000819.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 7
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 4,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 7
+        }
+      }
+    },
+    {
+      "image": "000820.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000861.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000862.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000863.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000864.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 2,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "000865.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000866.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000867.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000868.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000869.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000870.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 3,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000871.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 3,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000872.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 3,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "000873.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000874.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000875.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000876.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000877.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000878.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 2,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "000879.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "000880.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "001001.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 2,
+              "fn": 4
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 4,
+              "fn": 4
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 6
+        }
+      }
+    },
+    {
+      "image": "001002.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 2,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 5
+        }
+      }
+    },
+    {
+      "image": "001003.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 2,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 5
+        }
+      }
+    },
+    {
+      "image": "001004.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "001005.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "001006.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "001007.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 4,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 5
+        }
+      }
+    },
+    {
+      "image": "001008.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 2,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 5
+        }
+      }
+    },
+    {
+      "image": "001009.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 4,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 5
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 2,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 5
+        }
+      }
+    },
+    {
+      "image": "001010.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 3,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 3
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 3,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 3
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "001011.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 3,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 3
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 4,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 3
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "001012.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 3,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 3
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 3,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 3
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "001013.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "001014.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        }
+      }
+    },
+    {
+      "image": "001015.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "001016.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 3,
+              "fn": 4
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 5
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 5,
+              "fn": 4
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 7
+        }
+      }
+    },
+    {
+      "image": "001017.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 3,
+              "fn": 5
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 5,
+              "fn": 6
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 5
+        }
+      }
+    },
+    {
+      "image": "001018.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 2,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "001019.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "001020.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 2,
+              "fp": 2,
+              "fn": 1
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "001351.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 0
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 4,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "001352.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 2,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "001353.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "candidateBoxes": 0
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 4,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "001354.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "candidateBoxes": 0
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 4,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "001355.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 2,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "001356.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 2,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 4
+        }
+      }
+    },
+    {
+      "image": "001357.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 3
+        }
+      }
+    },
+    {
+      "image": "001358.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 1
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "001359.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        }
+      }
+    },
+    {
+      "image": "001360.jpg",
+      "profiles": {
+        "precision": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 2
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 2
+        },
+        "precision_sliced": {
+          "counts": {
+            "GB": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "hotspot": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 0
+            },
+            "PID": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diode": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "zhedang": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "candidateBoxes": 5
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,702 @@
+{
+  "id": "998852e5-3c7b-4ef5-9bf0-39a31e9c42ab",
+  "missionId": "MSN-240902-038",
+  "state": "succeeded",
+  "attempts": 1,
+  "createdAt": "2026-11-08T06:05:19.474813+00:00",
+  "startedAt": "2026-11-08T06:05:19.489519+00:00",
+  "completedAt": "2026-11-08T06:05:21.288086+00:00",
+  "observationId": "OBS-f75d97a1b6b242fdb6cc",
+  "error": null,
+  "paired": true,
+  "config": {
+    "schemaVersion": "analysis-config-2.0",
+    "profile": "precision",
+    "confidence": 0.4,
+    "iou": 0.7,
+    "resolutionPolicy": "model_native_validated",
+    "modelSnapshots": {
+      "RGB": {
+        "modelId": "defect_yolo11n_v1",
+        "weightsSha256": "afc9780ed689126dc614331d6040a3701c47bddc511b4b9d852241c2ed6e0bcd",
+        "modelCardSha256": "155408cf5ac5cb239ad61903c46bc19c880793dbdc07c2cf1e9e1476ec505456",
+        "imageSize": 416
+      },
+      "THERMAL": {
+        "modelId": "sentinel_thermal_yolo11n_precision_v2",
+        "weightsSha256": "d7f7ecff0192fd9cbfb360926eecf8db38cfbb5e3359dc01d61bc3fbc2050ae2",
+        "modelCardSha256": "8e9412e4b271e3e789d0781dd74b8ff06b6deb9e43f5487c2f8329b9eeafb457",
+        "imageSize": 416
+      }
+    },
+    "pairOptions": {
+      "mode": "auto",
+      "points": []
+    },
+    "registrationPolicyVersion": "image-registration-1.2",
+    "learnedModelSnapshot": {
+      "modelId": "loftr_outdoor_kornia_0.7.3",
+      "weightsSha256": "21f5bec5968178e8bc8b7633441836fe5de4f47d861dd2cd7dc38e271b0479ec",
+      "implementationVersion": "loftr-cpu-1.1.0",
+      "korniaVersion": "0.7.3",
+      "torchVersion": "2.7.1",
+      "maxFeatureSide": 640,
+      "scoreThreshold": 0.5,
+      "manifestSha256": "79b4b8657d87222f4c63402032f0e5a61bc871022a6129e361a0d9f6252318e3"
+    }
+  },
+  "result": {
+    "schemaVersion": "analysis-result-2.1",
+    "profile": "precision",
+    "reviewRequired": true,
+    "predictions": {
+      "THERMAL": {
+        "modelId": "sentinel_thermal_yolo11n_precision_v2",
+        "weightsSha256": "d7f7ecff0192fd9cbfb360926eecf8db38cfbb5e3359dc01d61bc3fbc2050ae2",
+        "modelCardSha256": "8e9412e4b271e3e789d0781dd74b8ff06b6deb9e43f5487c2f8329b9eeafb457",
+        "modality": "THERMAL_ONLY",
+        "image": {
+          "width": 1280,
+          "height": 1024
+        },
+        "parameters": {
+          "confidence": 0.4,
+          "iou": 0.7,
+          "profile": "precision",
+          "imgsz": 416,
+          "max_det": 300,
+          "rect": false,
+          "augment": false
+        },
+        "detections": [
+          {
+            "classId": 3,
+            "className": "diode",
+            "confidence": 0.52585,
+            "box": {
+              "x1": 332.54,
+              "y1": 558.76,
+              "x2": 375.49,
+              "y2": 695.59
+            },
+            "boxNormalized": {
+              "x": 0.259795,
+              "y": 0.545668,
+              "width": 0.033555,
+              "height": 0.133622
+            }
+          },
+          {
+            "classId": 3,
+            "className": "diode",
+            "confidence": 0.480851,
+            "box": {
+              "x1": 290.39,
+              "y1": 552.03,
+              "x2": 375.39,
+              "y2": 698.56
+            },
+            "boxNormalized": {
+              "x": 0.226865,
+              "y": 0.539088,
+              "width": 0.066407,
+              "height": 0.143101
+            }
+          },
+          {
+            "classId": 1,
+            "className": "hotspot",
+            "confidence": 0.412392,
+            "box": {
+              "x1": 20.7,
+              "y1": 637.96,
+              "x2": 48.29,
+              "y2": 671.49
+            },
+            "boxNormalized": {
+              "x": 0.016171,
+              "y": 0.623008,
+              "width": 0.021552,
+              "height": 0.032745
+            }
+          }
+        ],
+        "count": 3,
+        "rejectedDetections": 0,
+        "elapsedMs": 42.11,
+        "reviewRequired": true,
+        "runtimeTiming": {
+          "integrityAndDecodeMs": 103.13,
+          "artifactValidationMs": 0.46,
+          "modelCallMs": 42.28,
+          "includesNetworkTransfer": false
+        }
+      },
+      "RGB": {
+        "modelId": "defect_yolo11n_v1",
+        "weightsSha256": "afc9780ed689126dc614331d6040a3701c47bddc511b4b9d852241c2ed6e0bcd",
+        "modelCardSha256": "155408cf5ac5cb239ad61903c46bc19c880793dbdc07c2cf1e9e1476ec505456",
+        "modality": "VISIBLE_RGB",
+        "image": {
+          "width": 1280,
+          "height": 1024
+        },
+        "parameters": {
+          "confidence": 0.4,
+          "iou": 0.7,
+          "profile": "precision",
+          "imgsz": 416,
+          "max_det": 300,
+          "rect": false,
+          "augment": false
+        },
+        "detections": [],
+        "count": 0,
+        "elapsedMs": 41.4,
+        "rejectedDetections": 0,
+        "reviewRequired": true,
+        "trainingScope": "panel-2 单片电池近景；原始采集设备与光谱来源未完整验证",
+        "aerialDomainValidated": false,
+        "boundary": "当前 RGB 权重来自单片电池近景数据，尚未验证无人机整场景缺陷检测能力。输出仅为裂纹、栅线与斑点候选，不提供温度，也不能单独确认热斑；无候选不代表组件正常。",
+        "runtimeTiming": {
+          "integrityAndDecodeMs": 77.28,
+          "artifactValidationMs": 0.36,
+          "modelCallMs": 41.62,
+          "includesNetworkTransfer": false
+        }
+      }
+    },
+    "fusion": {
+      "version": "spatial-association-2.1",
+      "captureSkewMs": null,
+      "policy": {
+        "minimumIoU": 0.2,
+        "ambiguityMargin": 0.05,
+        "minimumVisibleFraction": 0.5,
+        "minimumTargetSideToRmse": 2,
+        "thresholdsFieldValidated": false
+      },
+      "warnings": [
+        "CAPTURE_CLOCK_UNVERIFIED"
+      ],
+      "temporalStatus": "unverified",
+      "registrationRmsePx": 1.8637720978745904,
+      "matches": [],
+      "reviewRequired": true,
+      "boundary": "仅关联空间位置；不同类别与置信度不合并，不确认故障、温度或地理位置。",
+      "registrationSource": "平台计算的静态图像配准，非相机标定",
+      "registrationErrorFrame": "thermal_original_pixels",
+      "state": "associated",
+      "reasons": [
+        "OUTSIDE_REGISTRATION_SUPPORT"
+      ],
+      "rejectedMappingRgb": [],
+      "clippedMappingRgb": [],
+      "ambiguousCandidates": [],
+      "uncertainCandidates": [],
+      "outsideSupportRgb": [],
+      "outsideSupportThermal": [
+        2
+      ],
+      "rejectedGeometryThermal": [],
+      "unmatchedRgb": [],
+      "unmatchedThermal": [
+        0,
+        1,
+        2
+      ],
+      "regions": [
+        {
+          "id": "thermal-0",
+          "kind": "thermal_only",
+          "rgbIndex": null,
+          "thermalIndex": 0,
+          "rgbPolygon": [
+            [
+              0.2706100046634674,
+              0.5451930165290833
+            ],
+            [
+              0.30488699674606323,
+              0.5449830293655396
+            ],
+            [
+              0.3056440055370331,
+              0.67843097448349
+            ],
+            [
+              0.27135300636291504,
+              0.6789690256118774
+            ]
+          ],
+          "thermalPolygon": [
+            [
+              0.25979501008987427,
+              0.5456680059432983
+            ],
+            [
+              0.2933500111103058,
+              0.5456680059432983
+            ],
+            [
+              0.2933500111103058,
+              0.6792899966239929
+            ],
+            [
+              0.25979501008987427,
+              0.6792899966239929
+            ]
+          ]
+        },
+        {
+          "id": "thermal-1",
+          "kind": "thermal_only",
+          "rgbIndex": null,
+          "thermalIndex": 1,
+          "rgbPolygon": [
+            [
+              0.23677100241184235,
+              0.5388000011444092
+            ],
+            [
+              0.30476999282836914,
+              0.5384160280227661
+            ],
+            [
+              0.3055810034275055,
+              0.6813290119171143
+            ],
+            [
+              0.23755300045013428,
+              0.6824089884757996
+            ]
+          ],
+          "thermalPolygon": [
+            [
+              0.2268649935722351,
+              0.5390880107879639
+            ],
+            [
+              0.2932719886302948,
+              0.5390880107879639
+            ],
+            [
+              0.2932719886302948,
+              0.6821889877319336
+            ],
+            [
+              0.2268649935722351,
+              0.6821889877319336
+            ]
+          ]
+        },
+        {
+          "id": "thermal-2",
+          "kind": "thermal_only",
+          "rgbIndex": null,
+          "thermalIndex": 2,
+          "rgbPolygon": null,
+          "thermalPolygon": [
+            [
+              0.01617100089788437,
+              0.6230080127716064
+            ],
+            [
+              0.03772300109267235,
+              0.6230080127716064
+            ],
+            [
+              0.03772300109267235,
+              0.6557530164718628
+            ],
+            [
+              0.01617100089788437,
+              0.6557530164718628
+            ]
+          ]
+        }
+      ]
+    },
+    "failures": {},
+    "registration": {
+      "version": "image-registration-1.2",
+      "method": "loftr_outdoor_cpu",
+      "state": "accepted",
+      "homography": [
+        0.9417705062745367,
+        -0.004363947874738557,
+        0.0029245291959994132,
+        -0.0322161867447448,
+        0.9843983446637808,
+        0.008462407195295457,
+        -0.0700708965459568,
+        0.003733569421913389,
+        1.0
+      ],
+      "supportPolygons": {
+        "rgb": [
+          [
+            0.86328125,
+            0.4384765625
+          ],
+          [
+            0.26328125,
+            0.7197265625
+          ],
+          [
+            0.02578125,
+            0.7041015625
+          ],
+          [
+            0.02578125,
+            0.2822265625
+          ],
+          [
+            0.06328125,
+            0.2197265625
+          ],
+          [
+            0.27578125,
+            0.1728515625
+          ],
+          [
+            0.52578125,
+            0.2509765625
+          ],
+          [
+            0.86328125,
+            0.4228515625
+          ]
+        ],
+        "thermal": [
+          [
+            0.8641448974609375,
+            0.4391508400440216
+          ],
+          [
+            0.25184197425842286,
+            0.7210385203361511
+          ],
+          [
+            0.02629719078540802,
+            0.7001569867134094
+          ],
+          [
+            0.02558918744325638,
+            0.6864638924598694
+          ],
+          [
+            0.02554803341627121,
+            0.3174542784690857
+          ],
+          [
+            0.02687762677669525,
+            0.2874269187450409
+          ],
+          [
+            0.06234517693519592,
+            0.22430823743343353
+          ],
+          [
+            0.26693918704986574,
+            0.174265056848526
+          ],
+          [
+            0.5149111747741699,
+            0.24710631370544434
+          ],
+          [
+            0.8638826370239258,
+            0.4217478632926941
+          ]
+        ]
+      },
+      "rmsePx": 1.8637720978745904,
+      "reasons": [],
+      "metrics": {
+        "coordinateConvention": "image_edges_x_over_width_y_over_height",
+        "errorFrame": "thermal_original_pixels",
+        "rmseBasis": "auto_inliers",
+        "thresholdsFieldValidated": false,
+        "coveragePolicy": "inlier_hull_only",
+        "policy": {
+          "maxFeatureSide": 1280,
+          "maxFeaturesPerImage": 2000,
+          "maxCorrespondences": 2000,
+          "maxEstimatorIterations": 5000,
+          "ratioThreshold": 0.7,
+          "minimumAutoInliers": 20,
+          "minimumFitInliers": 6,
+          "minimumIndependentChecks": 2,
+          "maximumControlPoints": 40,
+          "supportGates": {
+            "auto": {
+              "minimumHullFraction": 0.2,
+              "minimumAxisSpan": 0.45,
+              "minimumAxisRatio": 0.08,
+              "minimumGridCells": 8
+            },
+            "control_points": {
+              "minimumHullFraction": 0.1,
+              "minimumAxisSpan": 0.2,
+              "minimumAxisRatio": 0.03,
+              "minimumGridCells": 4
+            }
+          },
+          "acceptedRmseThermalPx": 3.0,
+          "acceptedMaxCheckErrorThermalPx": 5.0,
+          "maximumCheckErrorThermalPx": 8.0
+        },
+        "rgbSize": [
+          1280,
+          1024
+        ],
+        "thermalSize": [
+          1280,
+          1024
+        ],
+        "inputMatchCount": 75,
+        "correspondenceInput": "normalized_image_edges",
+        "rgbWorkingSize": [
+          1280,
+          1024
+        ],
+        "thermalWorkingSize": [
+          1280,
+          1024
+        ],
+        "discardedDuplicateCount": 0,
+        "matchCount": 75,
+        "estimator": "MAGSAC",
+        "estimatorThresholdThermalPx": 3.0,
+        "geometry": {
+          "conditionNumberNormalized": 1.1053354389503751,
+          "rgbPoleMargin": 0.9264700631559261,
+          "thermalPoleMargin": 0.9276278391388676,
+          "localScaleRangeNormalized": [
+            0.9324568372818259,
+            1.1014196590699594
+          ],
+          "maximumLocalAnisotropy": 1.0594506309638014,
+          "thermalOverlapFraction": 0.9964725971221924,
+          "projectedRgbOverlapFraction": 0.9688158312278619
+        },
+        "inlierCount": 44,
+        "inlierRatio": 0.5866666666666667,
+        "excludedFitCount": 31,
+        "rgbSupport": {
+          "hullFraction": 0.2987304724374553,
+          "span": [
+            0.8375,
+            0.546875
+          ],
+          "axisRatio": 0.4387132426614042,
+          "gridCells": 8
+        },
+        "thermalSupport": {
+          "hullFraction": 0.29666429156118024,
+          "span": [
+            0.8385968640446663,
+            0.5467734634876251
+          ],
+          "axisRatio": 0.44423271618488586,
+          "gridCells": 9
+        },
+        "fit": {
+          "count": 44,
+          "forwardRmseThermalPx": 1.8638102212849235,
+          "backwardRmseRgbPx": 1.8970967671727572,
+          "backwardRmseThermalPx": 1.8637339736844278,
+          "symmetricRmseThermalPx": 1.8637720978745904,
+          "symmetricP95ThermalPx": 2.7853695826085665,
+          "symmetricMaxThermalPx": 2.891183863512742
+        },
+        "learned": {
+          "method": "loftr_outdoor_cpu",
+          "status": "available",
+          "device": "cpu",
+          "weightsSha256": "21f5bec5968178e8bc8b7633441836fe5de4f47d861dd2cd7dc38e271b0479ec",
+          "korniaVersion": "0.7.3",
+          "maxFeatureSide": 640,
+          "scoreThreshold": 0.5,
+          "scoreIsProbability": false,
+          "coordinateConvention": "image_edges_x_over_width_y_over_height",
+          "trainingDomain": "MegaDepth RGB; not thermal or PV specific",
+          "boundary": "Candidate correspondences only; caller must evaluate geometry and disagreement. Thermal-domain accuracy and thresholds are not field validated.",
+          "workingSizes": [
+            [
+              640,
+              512
+            ],
+            [
+              640,
+              512
+            ]
+          ],
+          "learnedModelIdentity": {
+            "modelId": "loftr_outdoor_kornia_0.7.3",
+            "weightsSha256": "21f5bec5968178e8bc8b7633441836fe5de4f47d861dd2cd7dc38e271b0479ec",
+            "implementationVersion": "loftr-cpu-1.1.0",
+            "korniaVersion": "0.7.3",
+            "torchVersion": "2.7.1",
+            "maxFeatureSide": 640,
+            "scoreThreshold": 0.5,
+            "manifestSha256": "79b4b8657d87222f4c63402032f0e5a61bc871022a6129e361a0d9f6252318e3"
+          },
+          "rawMatchCount": 293,
+          "matchCount": 75,
+          "elapsedSeconds": 0.6871303329999989,
+          "scoreRange": [
+            0.5042219758033752,
+            0.9547164440155029
+          ],
+          "retainedCorrespondenceCount": 75,
+          "truncatedCorrespondenceCount": 0,
+          "candidateState": "accepted",
+          "candidateReasons": [],
+          "selected": true,
+          "adapterInput": "percentile_grayscale_max_side_1280"
+        },
+        "candidateSelectionPolicy": "state_then_residual_then_coverage_then_support",
+        "attempts": [
+          {
+            "method": "sift_grayscale",
+            "state": "rejected",
+            "reasons": [
+              "INSUFFICIENT_GEOMETRY_SUPPORT"
+            ],
+            "matchCount": 1,
+            "inlierCount": null
+          },
+          {
+            "method": "sift_gradient",
+            "state": "rejected",
+            "reasons": [
+              "INSUFFICIENT_GEOMETRY_SUPPORT"
+            ],
+            "matchCount": 0,
+            "inlierCount": null
+          },
+          {
+            "method": "loftr_outdoor_cpu",
+            "state": "accepted",
+            "reasons": [],
+            "matchCount": 75,
+            "inlierCount": 44
+          }
+        ]
+      },
+      "boundary": "Spatial candidate only; accepted is valid only within both fit-inlier support hulls, not for full-frame extrapolation. Consumers must restrict overlays and associations to their common mapped support. This does not establish camera calibration, capture-time synchronization, temperature, physical correspondence, or a fault. Cross-modal appearance, repeated panels, parallax and lens distortion can invalidate a homography. Human overlay review is required; thresholds are not field validated. Manual fit/check landmarks are user supplied; held-out checks are not independent physical proof.",
+      "inputHashes": {
+        "THERMAL": "dadd4afb319bb30c403bab57dc271417eb83db2ce73e69dde8a3a1fd529ca4f3",
+        "RGB": "e55384d8ef49d6dd3499276f6396dce781acadfe4798c3fc1168c5164b54a000"
+      }
+    },
+    "pairSummary": {
+      "method": "registered_complementary_evidence",
+      "rgbCandidates": 0,
+      "thermalCandidates": 3,
+      "coObservedRegions": 0,
+      "spatialReady": true,
+      "temperatureAvailable": false,
+      "geolocationAvailable": false,
+      "automaticFaultConclusion": false,
+      "automaticDispatchEligible": false,
+      "modelScopeWarnings": [
+        "RGB 模型基于单片电池近景数据；无人机整场景能力未验证。",
+        "热红外模型的原数据集指标不能代表当前场站或此配对集的检测精度。"
+      ],
+      "conclusion": "发现 0 个可见光候选、3 个热红外候选；请结合对应原图复核。",
+      "boundary": "图像配准与双通道空间证据融合；保留各模型类别和分数，不生成未经标定的联合置信度。普通热像 JPEG/PNG 不提供辐射温度。"
+    },
+    "modelSnapshots": {
+      "RGB": {
+        "modelId": "defect_yolo11n_v1",
+        "weightsSha256": "afc9780ed689126dc614331d6040a3701c47bddc511b4b9d852241c2ed6e0bcd",
+        "modelCardSha256": "155408cf5ac5cb239ad61903c46bc19c880793dbdc07c2cf1e9e1476ec505456",
+        "imageSize": 416
+      },
+      "THERMAL": {
+        "modelId": "sentinel_thermal_yolo11n_precision_v2",
+        "weightsSha256": "d7f7ecff0192fd9cbfb360926eecf8db38cfbb5e3359dc01d61bc3fbc2050ae2",
+        "modelCardSha256": "8e9412e4b271e3e789d0781dd74b8ff06b6deb9e43f5487c2f8329b9eeafb457",
+        "imageSize": 416
+      }
+    },
+    "provenancePinned": true,
+    "outcome": "candidates",
+    "lineage": [
+      {
+        "frameId": "f66e8314-5cc7-4ae7-8407-fd9e287eecd3",
+        "modality": "THERMAL",
+        "sha256": "dadd4afb319bb30c403bab57dc271417eb83db2ce73e69dde8a3a1fd529ca4f3",
+        "width": 1280,
+        "height": 1024,
+        "coordinateFrame": "exif_transposed_rgb",
+        "canonicalSha256": "50f2c0c7e58c6e87e04bdb47894b93d8893f40c12651cdbca535ddd0198f63fd",
+        "metadata": {
+          "source_kind": "upload",
+          "source_name": "上传原图",
+          "captured_at": null,
+          "timestamp_kind": "unknown",
+          "clock_id": null,
+          "media_time": 0.0
+        }
+      },
+      {
+        "frameId": "7db80050-824c-4196-a4c4-b82e05498a72",
+        "modality": "RGB",
+        "sha256": "e55384d8ef49d6dd3499276f6396dce781acadfe4798c3fc1168c5164b54a000",
+        "width": 1280,
+        "height": 1024,
+        "coordinateFrame": "exif_transposed_rgb",
+        "canonicalSha256": "325cd8a55f71ee369a888d5069c524018e2fe5ba38632f3a48c370f6429f63d5",
+        "metadata": {
+          "source_kind": "upload",
+          "source_name": "上传原图",
+          "captured_at": null,
+          "timestamp_kind": "unknown",
+          "clock_id": null,
+          "media_time": 0.0
+        }
+      }
+    ],
+    "timing": {
+      "queueWaitMs": 14.71,
+      "submissionToAttemptStartMs": 14.71,
+      "processingMs": 1796.6,
+      "associationMs": 1530.12,
+      "measurementBoundary": "Worker processing excludes publication commit and network transfer."
+    },
+    "boundary": "正式检测使用已验证的模型原生分辨率；空间关联不是故障确认，须人工复核，不自动派单。",
+    "reviewObservations": [
+      {
+        "id": "OBS-f75d97a1b6b242fdb6cc",
+        "modality": "THERMAL",
+        "count": 3
+      },
+      {
+        "id": "OBS-348bd145432642e8b571",
+        "modality": "RGB",
+        "count": 0
+      }
+    ]
+  },
+  "inputDigest": "ada1bfade6fbad38c2f4a556670c106ee079dc8b90d721b09e2f75426fbcabf0",
+  "review": {
+    "observationId": "OBS-f75d97a1b6b242fdb6cc",
+    "workOrderId": null
+  },
+  "reviews": [
+    {
+      "observationId": "OBS-f75d97a1b6b242fdb6cc",
+      "modality": "THERMAL",
+      "workOrderId": null
+    },
+    {
+      "observationId": "OBS-348bd145432642e8b571",
+      "modality": "RGB",
+      "workOrderId": null
+    }
+  ]
+}

@@ -1,95 +1,98 @@
-# Sentinel RGBT 光伏双模态智能巡检平台
+![光巡智检 · 光伏双模态智能巡检平台](docs/visuals/cover.webp)
 
-面向光伏场站、无人机飞手、运维工程师和算法研究人员的 RGB-Thermal 巡检参考平台。系统把任务、航线、RGB/热红外证据、异常复核、工单、资产、模型实验、报告、权限和审计组织在同一条可追溯链路中。
+# 光巡智检 · Sentinel RGBT
 
-> 重要边界：当前交付是可运行的研究与工程原型。演示数据和概念影像不构成真实故障诊断；平台默认不向无人机发送飞控指令。
+面向光伏场站的无人机影像检测与运维平台。上传同一场景的两张原图，平台完成可见光与热红外独立检测、图像配准和跨模态位置关联，并将证据、人工复核、派单、验收与复测串联起来。
 
-## 已实现
+[本地启动](#本地启动) · [界面导览](#界面导览) · [检测原理](docs/项目技术图解.md) · [双图操作与验收](docs/双图分析使用与验收.md) · [API](docs/API规范.md) · [研究成果与数据](docs/成果与复现.md)
 
-- React 19 + TypeScript + Vite 响应式前端，13 个业务入口
-- 地图主导的运行总览、场站/任务上下文、无人机连接诊断和任务创建向导
-- 场站联动的概念底图、独立计划/实际航迹、设备与环境参数，以及任务级九项飞行与证据质量门控
-- 实时任务控制台：安全检查、RGB-Thermal 载荷、链路延迟、离线续传、队列、团队、活动与系统健康
-- RGB/Thermal 滑杆对照、帧播放、检测/组件网格叠加、类别概率、配准与测温依据、人工判定和复飞/工单闭环
-- 异常中心、工单看板、资产台账、报告与数据管理
-- 已训练并接入的热红外 YOLO、可见光缺陷 YOLO、航拍组件分割、电池片 EL 分类、功率回归和并网波形分类模型
-- 模型目录、独立测试指标、模型卡、训练可视化与六类上传/输入推理工具
-- RGB-Thermal 融合实验仍保留“待运行”边界，不把热红外单模态结果冒充双模态结果
-- FastAPI + SQLAlchemy + SQLite 参考后端
-- JWT 登录/刷新、bcrypt 密码哈希、RBAC、限流、安全响应头和审计日志
-- Axios 请求实例、统一错误信封、请求追踪号、401 处理和可读错误反馈
-- 系统运行诊断：数据库、认证、无人机适配器、AI、证据存储与业务数据一致性
-- 异常/工单状态机、重复工单拦截、关联状态联动和关闭结论约束
-- OpenAI-compatible AI 适配器，可配置 GPT、DeepSeek、豆包兼容网关或本地模型
-- 无人机任务清单校验 API 与项目内 Codex 插件
-- Docker Compose、本地启动脚本、API/无人机/安全/AI 文档
+## 从现场影像到运维工单
+
+![现场工作流程，包含任务、采集检测、复核派工和验收复测](docs/visuals/workflow.webp)
+
+| 工作场景 | 对应入口 | 产出 |
+| --- | --- | --- |
+| 现场采集与组织 | 任务与航线、视频巡检指挥台 | 场站与任务记录、视频取帧、现场原图 |
+| RGB 与热红外分析 | 证据分析队列 | 两路候选、配准结果、空间关联、原图证据包 |
+| 异常处置 | 运维中心 | 人工复核、工单、验收与审计记录 |
+| 少发排查与复测 | 发电诊断 | 计量对照、有效区间、巡检事件关联、作业后核验 |
+| 资产与成果 | 资产档案、报告中心 | 组件档案、历史证据、结果导出 |
+
+## 界面导览
+
+以下界面来自本地测试环境，展示实际平台操作与样例数据。
+
+![运维中心界面，展示待办、在办工单及筛选操作](docs/visuals/operations.webp)
+
+| 双模态证据操作 | 发电诊断 |
+| --- | --- |
+| [![移动端证据入口](docs/visuals/evidence-mobile.webp)](docs/visuals/evidence-mobile.webp) | [![发电诊断界面](docs/visuals/energy-review.webp)](docs/visuals/energy-review.webp) |
+| 从任务样例直接进入现场双图分析。 | 从两表 CSV 排查少发，关联巡检与工单。[查看时段核对界面](docs/visuals/evidence-time.webp) |
+
+[产品演示视频](frontend/public/assets/platform-tour.mp4) · [现场场景演示视频](frontend/public/assets/field-shift.mp4)
+
+## 双图分析原理
+
+![双模态影像处理流程，包含原图校验、独立检测、配准、空间关联和复核](docs/visuals/fusion.webp)
+
+后端使用两路检测模型。RGB 和热红外候选在共同可视区域内进行几何关联，系统同时记录图像来源、配准状态、位置稳定性和人工复核信息。缺失时间戳或温度标定时，平台保留相应的证据限制。热异常进入工程处置前需人工核实。
 
 ## 本地启动
 
-要求：Node.js 20+、Python 3.9+。
+建议使用 Python 3.11 或 3.12、Node.js 22 和 Git。首次安装依赖需要联网。
 
-### 推荐：双击打开
+```bash
+git clone https://github.com/yengh350-dev/pv-dual-modal-intelligent-inspection.git
+cd pv-dual-modal-intelligent-inspection
+```
 
-在“平台系统_完整版”文件夹中双击 `打开平台.command`。脚本会自动启动前端和后端、避让已占用端口，并打开最新版“新能源巡检联合指挥大屏”。启动后请保留弹出的终端窗口；关闭该窗口即停止平台。
+### macOS
 
-如果 macOS 第一次阻止运行，请右键 `打开平台.command`，选择“打开”，再确认一次。
+双击 `打开平台.command`。启动脚本会准备环境、启动前后端并打开浏览器。终端窗口用于运行服务。
+
+### Windows 11
+
+完整解压或克隆仓库后，从项目根目录运行以下命令构建网页，再双击 `01-install.cmd` 和 `02-start.cmd`。`03-check.cmd` 用于检查运行环境。脚本按 Windows 11 x64 / Python 3.11 组织。
+
+```powershell
+npm --prefix frontend ci
+npm --prefix frontend run build
+```
 
 ### 手动启动
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-另开一个终端：
+在项目根目录安装后端依赖。完整推理需要安装 ML 依赖。LoFTR 配准使用独立依赖，SIFT 与手动对应点也可使用。
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r backend/requirements.txt
 .venv/bin/python -m pip install -r backend/requirements-ml.txt
+.venv/bin/python -m pip install --no-deps -r backend/requirements-registration.txt
 cd backend
-../.venv/bin/uvicorn app.main:app --reload --port 8000
+../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-访问：
-
-- 平台主入口：`http://localhost:5173/command-center`
-- API 文档：`http://localhost:8000/api/docs`
-- 健康检查：`http://localhost:8000/health`
-
-演示账号：`admin@sentinel-rgbt.com` / `Sentinel123!`
-
-模型实验页提供真实训练指标和热红外检测、可见光缺陷检测、航拍组件分割、电致发光分类、电气波形分类、功率样本域回归等专用工具。第一次视觉推理会加载权重，速度会比后续请求慢。平台按数据模态路由模型，不把不同任务的分数横向比较；任何模型输出都必须结合原始证据和人工复核，不得直接当作现场故障结论。
-
-## Docker 启动
+在另一个终端，从项目根目录运行前端：
 
 ```bash
-docker compose up --build
+npm --prefix frontend ci
+npm --prefix frontend run dev -- --host 127.0.0.1
 ```
 
-访问 `http://localhost:8080`。生产部署前必须修改 `JWT_SECRET`、数据库、CORS、TLS、对象存储和演示账号。
+打开本地工作台 `http://127.0.0.1:5173`。初始本地演示账号使用 `admin@sentinel-rgbt.com`，口令为 `Sentinel123!`。共享部署前配置独立数据库、随机 JWT 密钥、明确的前端来源与管理员账号。模型微服务、无人机和 AI 配置见下方文档。
 
-## 目录
+## 目录与配置
 
-```text
-frontend/                     React 前端
-backend/                      FastAPI 后端
-docs/                         接口、无人机、AI、安全和功能文档
-plugins/pv-rgbt-ingestion/    任务包校验 Codex 插件
-assets/plates/                项目视觉素材
-legacy/                       原始静态原型备份
-design-system/                设计系统决策
-training_pipeline_v2/         六类数据的清洗、去泄漏划分、训练、评估与模型卡
-```
+| 目录 | 内容 |
+| --- | --- |
+| [frontend](frontend/) | React / TypeScript / Vite 工作台、页面素材、视频与浏览器测试 |
+| [backend](backend/) | FastAPI / SQLAlchemy、队列、现场证据、发电诊断、模型卡与推理权重 |
+| [training_pipeline_v2](training_pipeline_v2/) | 数据准备、训练、评估和候选发布检查 |
+| [artifacts](artifacts/) | 模型筛选、配准与双图工作流的结构化记录 |
+| [deploy](deploy/) · [scripts](scripts/) | 容器、局域网媒体网关与维护脚本 |
+| [docs](docs/) | 系统架构、接口、操作、图示和成果索引 |
 
-## 关键资料
-
-- [无人机接入](docs/无人机接入.md)
-- [API 规范](docs/API规范.md)
-- [AI 模型接入](docs/AI模型接入.md)
+- [AI 服务配置](docs/AI模型接入.md)
+- [DJI Air 3S / SRS 接入与本地联调](docs/DJI-Air3-SRS接入.md)
 - [安全与部署](docs/安全与部署.md)
-- [功能与验收](docs/功能与验收.md)
-- [工业指标与判读边界](docs/工业指标与判读边界.md)
-
-第三方动效使用了 Motion、Anime.js 以及 React Bits 的项目内组件副本。React Bits 许可见 `REACT_BITS_LICENSE.md`。
+- [第三方图像、数据来源与使用范围](docs/成果与复现.md)

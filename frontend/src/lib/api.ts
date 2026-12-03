@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { createRequestId } from './requestId';
 import type { FlightQualityProfile } from './flightQuality';
 
 export const api = axios.create({
@@ -10,7 +11,7 @@ export const api = axios.create({
 api.interceptors.request.use((config) => {
   const token = window.sessionStorage.getItem('sentinel_access_token');
   if (token) config.headers.Authorization = `Bearer ${token}`;
-  config.headers['X-Request-ID'] = crypto.randomUUID();
+  config.headers['X-Request-ID'] = createRequestId();
   return config;
 });
 
@@ -361,6 +362,7 @@ export async function reviewAnomaly(anomalyId: string, status: string, reason?: 
 }
 
 export interface WorkOrderDraft {
+  requestKey?: string;
   anomalyId?: string;
   title: string;
   owner: string;
@@ -373,6 +375,7 @@ export interface WorkOrderDraft {
 
 export async function createWorkOrder(draft: WorkOrderDraft) {
   const response = await api.post<ApiEnvelope<{ id: string; status: string }>>('/work-orders', {
+    request_key: draft.requestKey,
     anomaly_id: draft.anomalyId,
     title: draft.title,
     owner: draft.owner,
@@ -387,11 +390,14 @@ export async function createWorkOrder(draft: WorkOrderDraft) {
 
 export type WorkOrderStatus = '待排程' | '已派发' | '处理中' | '待验收' | '已关闭' | '已取消';
 export interface ServerWorkOrder {
+  scenarioSource?: {site:string; id:string};
+  energySource?: {site:string; id:string};
   id: string; anomalyId: string | null; title: string; owner: string; reviewer: string;
   priority: string; status: WorkOrderStatus; dueAt: string | null; createdAt: string;
   resolution: string; requirements: string; notes: string; revision: number;
   checklist: { id: string; label: string; done: boolean }[];
-  liveObservationId?: string;
+  surveyPanel?: {site:string;row:string;position:number;panelId:string;surveyRevision:number;coordinate:number[];horizontalErrorM:number;source:string};
+  liveObservationId?: string; detectionIndex?: number; missionId?: string;
   history?: { action: string; detail: string; createdAt: string; actorId: string }[];
 }
 export interface ServerAnomaly {
@@ -401,8 +407,8 @@ export interface ServerAnomaly {
 export async function getAnomalies() {
   return (await api.get<ApiEnvelope<ServerAnomaly[]>>('/anomalies')).data.data;
 }
-export async function getWorkOrders() {
-  return (await api.get<ApiEnvelope<ServerWorkOrder[]>>('/work-orders')).data.data;
+export async function getWorkOrders(options: { site?: string; mine?: boolean } = {}) {
+  return (await api.get<ApiEnvelope<ServerWorkOrder[]>>('/work-orders', { params: options })).data.data;
 }
 export async function getWorkOrder(id: string) {
   return (await api.get<ApiEnvelope<ServerWorkOrder>>(`/work-orders/${encodeURIComponent(id)}`)).data.data;

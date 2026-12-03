@@ -14,10 +14,12 @@ import numpy as np
 from PIL import Image
 
 from .vision_geometry import normalize_polygon, open_raster, serialize_detections, validate_visual_input
+from .model_artifacts import detector_artifact
 
 
 MODELS_ROOT = Path(__file__).resolve().parents[1] / "models"
 _vision_lock = Lock()
+_loaded_vision_artifacts = {}
 
 
 class MultiModelRuntimeUnavailable(RuntimeError):
@@ -75,7 +77,19 @@ def _load_vision_model(model_id: str):
     path = MODELS_ROOT / model_id / "best.pt"
     if not path.exists():
         raise MultiModelRuntimeUnavailable(f"视觉模型产物不存在：{model_id}")
-    return YOLO(str(path))
+    identity = detector_artifact(MODELS_ROOT / model_id, model_id)
+    model = YOLO(str(path))
+    if detector_artifact(MODELS_ROOT / model_id, model_id) != identity:
+        raise MultiModelRuntimeUnavailable("模型加载期间产物发生变更")
+    _loaded_vision_artifacts[model_id] = identity
+    return model
+
+
+def visible_model_identity() -> dict:
+    try:
+        return detector_artifact(MODELS_ROOT / "defect_yolo11n_v1", "defect_yolo11n_v1")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise MultiModelRuntimeUnavailable("可见光模型产物校验失败") from exc
 
 
 def predict_cell_image(content: bytes) -> dict[str, Any]:
@@ -118,6 +132,7 @@ def predict_visible_defect(content: bytes, suffix: str, confidence: float = 0.25
     started = perf_counter()
     validate_visual_input(content, suffix, confidence, iou)
     model_id = "defect_yolo11n_v1"
+    identity = visible_model_identity()
     card = _card(model_id)
     policy = inference_profile(profile, int(card.get("image_size", 416)))
     temporary_path: Path | None = None
@@ -126,20 +141,28 @@ def predict_visible_defect(content: bytes, suffix: str, confidence: float = 0.25
             temporary.write(content)
             temporary_path = Path(temporary.name)
         with _vision_lock:
-            result = _load_vision_model(model_id).predict(
+            model = _load_vision_model(model_id)
+            if _loaded_vision_artifacts.get(model_id) != identity:
+                raise MultiModelRuntimeUnavailable("模型产物已变更，请重新启动检测服务")
+            result = model.predict(
                 source=str(temporary_path), **policy,
                 conf=confidence, iou=iou, device="cpu", verbose=False,
             )[0]
+            if visible_model_identity() != identity:
+                raise MultiModelRuntimeUnavailable("推理期间模型产物发生变更")
         height, width = map(int, result.orig_shape)
         names = card.get("class_names", [])
         detections, rejected = serialize_detections(result, names)
         return {
-            "modelId": model_id, "weightsSha256": card.get("weights_sha256"), "modality": "VISIBLE_RGB", "image": {"width": width, "height": height},
+            "modelId": model_id, "weightsSha256": identity["weightsSha256"],
+            "modelCardSha256": identity["modelCardSha256"], "modality": "VISIBLE_RGB", "image": {"width": width, "height": height},
             "parameters": {"confidence": confidence, "iou": iou, "profile": profile, **policy}, "detections": detections,
             "count": len(detections), "elapsedMs": round((perf_counter() - started) * 1000, 2),
             "rejectedDetections": rejected,
             "reviewRequired": True,
-            "boundary": "仅识别可见光裂纹、栅线与斑点候选，不提供温度信息，也不能单独确认热斑。",
+            "trainingScope": "panel-2 单片电池近景；原始采集设备与光谱来源未完整验证",
+            "aerialDomainValidated": False,
+            "boundary": "当前 RGB 权重来自单片电池近景数据，尚未验证无人机整场景缺陷检测能力。输出仅为裂纹、栅线与斑点候选，不提供温度，也不能单独确认热斑；无候选不代表组件正常。",
         }
     finally:
         if temporary_path is not None:

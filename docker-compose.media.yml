@@ -1,0 +1,25 @@
+# Merge with docker-compose.yml. Only the RTMP listener is published.
+services:
+  api:
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Set a unique random JWT_SECRET of at least 32 bytes}
+      MEDIA_ENABLED: "true"
+      MEDIA_AIRCRAFT: ${MEDIA_AIRCRAFT:-DJI Air 3S}
+      MEDIA_STREAM_NAME: ${MEDIA_STREAM_NAME:-air3-01}
+      MEDIA_PUBLISH_TOKEN: ${MEDIA_PUBLISH_TOKEN:?Set a random publish token of at least 32 characters}
+      MEDIA_COOKIE_SECURE: ${MEDIA_COOKIE_SECURE:-true}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:8080}
+    volumes:
+      - ./scripts/bootstrap-media-admin.py:/opt/bootstrap-media-admin.py:ro
+  srs:
+    image: ossrs/srs:6
+    command: ["./objs/srs", "-c", "conf/sentinel.conf"]
+    ports:
+      - "${MEDIA_BIND_IP:-127.0.0.1}:${MEDIA_RTMP_PORT:-1935}:1935"
+    volumes:
+      - ./deploy/srs/srs.conf:/usr/local/srs/conf/sentinel.conf:ro
+    tmpfs:
+      - /usr/local/srs/objs/nginx/html/live:size=128m
+    depends_on:
+      - api
+    restart: unless-stopped

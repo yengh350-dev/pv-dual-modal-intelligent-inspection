@@ -22,7 +22,7 @@ class AIGatewayTests(unittest.TestCase):
         self.assertEqual(_validated_endpoint(ProviderConfig("custom", "custom", "https://example.com/v1/", "key", "model")), "https://example.com/v1/chat/completions")
 
     def test_live_gateway_reports_safe_actionable_errors(self):
-        for status, text in ((401, "权限"), (429, "频率"), (503, "服务异常")):
+        for status, text in ((401, "权限"), (402, "余额不足"), (429, "频率"), (503, "服务异常")):
             async def handler(request):
                 return httpx.Response(status, json={"error": "secret-upstream-message"}, request=request)
             original = httpx.AsyncClient

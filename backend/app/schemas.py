@@ -51,6 +51,7 @@ class WorkOrderChecklistItem(BaseModel):
 
 
 class WorkOrderCreate(BaseModel):
+    request_key: Optional[str] = Field(None, pattern=r"^[a-zA-Z0-9-]{16,64}$")
     anomaly_id: Optional[str] = Field(default=None, min_length=3, max_length=80)
     title: str = Field(min_length=3, max_length=180)
     owner: str = Field(min_length=2, max_length=80)

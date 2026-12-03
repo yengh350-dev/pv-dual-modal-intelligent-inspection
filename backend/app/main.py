@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 from collections import defaultdict
 from datetime import datetime, timezone
+import hashlib
 import logging
 from time import perf_counter
 from typing import Optional
@@ -22,18 +23,26 @@ from sqlalchemy.orm import Session
 from .config import get_settings
 from .ai_gateway import ProviderUnavailable, chat_with_provider, default_provider_id, public_provider_catalog
 from .database import Base, SessionLocal, engine, get_db
+from .mission_access import visible_mission
 from .decision_engine import evaluate_evidence, evaluate_mission_quality
 from .models import Anomaly, AuditLog, Mission, User, WorkOrder, WorkOrderWorkflow
-from .work_order_workflow import default_details, validate_update
+from .work_order_workflow import default_details, orders_with_site, validate_update, visible_order
 from .model_runtime import ModelRuntimeUnavailable, model_manifest, predict_image
 from .multimodel_runtime import MultiModelRuntimeUnavailable, model_catalog, predict_cell_image, predict_fault_csv, predict_panel_segmentation, predict_power, predict_visible_defect
 from .schemas import AnomalyStatus, ChatRequest, EvidenceEvaluationRequest, LoginRequest, MissionCreate, MissionManifest, MissionStatus, PowerPredictionRequest, RefreshRequest, Severity, WorkOrderCreate, WorkOrderUpdate
 from .security import create_token, current_user, decode_token, require_roles, verify_password
 from .seed import seed_database
 from .live_inspection import router as live_router
+from .spatial import router as spatial_router
+from .models import SiteSurvey, MissionRoute
 from .workspace import router as workspace_router
 from .analysis_api import router as analysis_router
 from .analysis_worker import AnalysisWorker
+from .inference_capacity import interactive_inference
+from .request_limits import RequestBodyLimitMiddleware
+from .scene_api import router as scenario_router
+from .energy import router as energy_router, station_for as energy_station_for
+from .media_gateway import router as media_router
 
 settings = get_settings()
 limiter = Limiter(key_func=get_remote_address)
@@ -73,8 +82,15 @@ app = FastAPI(
 app.state.limiter = limiter
 app.include_router(live_router)
 app.include_router(workspace_router)
+app.include_router(spatial_router)
 app.include_router(analysis_router)
+app.include_router(media_router)
+app.include_router(energy_router)
+app.include_router(scenario_router)
 app.add_exception_handler(RateLimitExceeded, rate_limit_error)
+app.add_middleware(RequestBodyLimitMiddleware, route_limits={
+    "/api/v1/models/grid-fault/predict": 32 * 1024 * 1024,
+})
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.allowed_origins,
@@ -110,8 +126,11 @@ async def http_error(request: Request, exc: HTTPException):
         403: "FORBIDDEN",
         404: "NOT_FOUND",
         409: "CONFLICT",
+        413: "PAYLOAD_TOO_LARGE",
         422: "UNPROCESSABLE_ENTITY",
+        429: "CAPACITY_LIMITED",
         502: "UPSTREAM_UNAVAILABLE",
+        503: "SERVICE_UNAVAILABLE",
     }.get(exc.status_code, "REQUEST_FAILED")
     return JSONResponse(
         status_code=exc.status_code,
@@ -228,9 +247,13 @@ def me(user: User = Depends(current_user)):
 
 
 @app.get("/api/v1/missions")
-def list_missions(page: int = Query(1, ge=1), page_size: int = Query(20, ge=1, le=100), status_filter: Optional[MissionStatus] = Query(None, alias="status"), q: Optional[str] = Query(None, max_length=100), site: Optional[str] = Query(None, max_length=120), db: Session = Depends(get_db), _: User = Depends(current_user)):
+def list_missions(page: int = Query(1, ge=1), page_size: int = Query(20, ge=1, le=100), status_filter: Optional[MissionStatus] = Query(None, alias="status"), q: Optional[str] = Query(None, max_length=100), site: Optional[str] = Query(None, max_length=120), inspection_only: bool = False, db: Session = Depends(get_db), user: User = Depends(current_user)):
     query = select(Mission)
     count_query = select(func.count()).select_from(Mission)
+    if inspection_only:
+        allowed = visible_mission(Mission.id, user)
+        query = query.where(allowed)
+        count_query = count_query.where(allowed)
     if status_filter:
         query = query.where(Mission.status == status_filter)
         count_query = count_query.where(Mission.status == status_filter)
@@ -244,7 +267,18 @@ def list_missions(page: int = Query(1, ge=1), page_size: int = Query(20, ge=1, l
         count_query = count_query.where(predicate)
     total = db.scalar(count_query) or 0
     rows = db.scalars(query.order_by(Mission.started_at.desc(), Mission.id).offset((page - 1) * page_size).limit(page_size)).all()
+    sites = {row.site for row in rows}
+    current_surveys = dict(db.execute(select(SiteSurvey.site, func.max(SiteSurvey.revision))
+        .where(SiteSurvey.site.in_(sites)).group_by(SiteSurvey.site)).all())
+    current_routes = select(MissionRoute.mission_id, func.max(MissionRoute.revision).label("rev")).where(
+        MissionRoute.mission_id.in_([row.id for row in rows])).group_by(MissionRoute.mission_id).subquery()
+    route_bases = dict(db.execute(select(MissionRoute.mission_id, MissionRoute.survey_revision).join(
+        current_routes, (MissionRoute.mission_id == current_routes.c.mission_id) &
+        (MissionRoute.revision == current_routes.c.rev))).all())
     data = [{"id": row.id, "name": row.name, "site": row.site, "aircraft": row.aircraft, "payload": row.payload, "status": row.status, "coverage": row.coverage, "quality": row.quality, "frames": row.frames, "startedAt": row.started_at.isoformat()} for row in rows]
+    for item in data:
+        item["surveyRevision"] = current_surveys.get(item["site"], 0)
+        item["routeSurveyRevision"] = route_bases.get(item["id"])
     return envelope(data, page=page, pageSize=page_size, total=total)
 
 
@@ -299,16 +333,29 @@ def update_anomaly(request: Request, anomaly_id: str, status_value: AnomalyStatu
     if not row: raise HTTPException(status_code=404, detail="异常事件不存在")
     if status_value != row.status and status_value not in ANOMALY_TRANSITIONS.get(row.status, set()):
         raise HTTPException(status_code=409, detail=f"异常状态不能从“{row.status}”直接变更为“{status_value}”")
-    row.status = status_value; db.commit()
-    audit(db, user, "anomaly.review", "anomaly", row.id, f"{status_value} · {reason}" if reason else status_value, request.state.request_id)
+    if row.status != status_value:
+        changed = db.execute(update(Anomaly).where(Anomaly.id == row.id, Anomaly.status == row.status)
+                             .values(status=status_value))
+        if changed.rowcount != 1:
+            db.rollback()
+            raise HTTPException(409, "事件状态已更新，请刷新后核对")
+        audit(db, user, "anomaly.review", "anomaly", row.id, f"{status_value} · {reason}" if reason else status_value, request.state.request_id)
     return envelope({"id": row.id, "status": row.status})
 
 
 @app.get("/api/v1/work-orders")
-def list_work_orders(db: Session = Depends(get_db), _: User = Depends(current_user)):
-    rows = db.scalars(select(WorkOrder).order_by(WorkOrder.created_at.desc())).all()
-    workflows = {item.work_order_id: item for item in db.scalars(select(WorkOrderWorkflow)).all()}
-    return envelope([serialize_work_order(row, workflows.get(row.id)) for row in rows], total=len(rows))
+def list_work_orders(site: Optional[str] = Query(None, max_length=120), mine: bool = False,
+                     db: Session = Depends(get_db), user: User = Depends(current_user)):
+    query = select(WorkOrder)
+    if site:
+        query = orders_with_site(site).with_only_columns(WorkOrder)
+    query = query.where(visible_order(user))
+    if mine:
+        query = query.where(WorkOrder.owner == user.name)
+    query = query.add_columns(WorkOrderWorkflow).outerjoin(
+        WorkOrderWorkflow, WorkOrderWorkflow.work_order_id == WorkOrder.id)
+    rows = db.execute(query.order_by(WorkOrder.created_at.desc(), WorkOrder.id)).all()
+    return envelope([serialize_work_order(row, workflow) for row, workflow in rows], total=len(rows))
 
 
 def workflow_timestamp(value):
@@ -330,8 +377,8 @@ def serialize_work_order(row, workflow):
 
 
 @app.get("/api/v1/work-orders/{work_order_id}")
-def work_order_detail(work_order_id: str, db: Session = Depends(get_db), _: User = Depends(current_user)):
-    row = db.get(WorkOrder, work_order_id)
+def work_order_detail(work_order_id: str, db: Session = Depends(get_db), user: User = Depends(current_user)):
+    row = db.scalar(select(WorkOrder).where(WorkOrder.id == work_order_id, visible_order(user)))
     if not row:
         raise HTTPException(404, "工单不存在")
     history = db.scalars(select(AuditLog).where(
@@ -345,7 +392,30 @@ def work_order_detail(work_order_id: str, db: Session = Depends(get_db), _: User
 
 @app.post("/api/v1/work-orders", status_code=201)
 def create_work_order(request: Request, payload: WorkOrderCreate, db: Session = Depends(get_db), user: User = Depends(require_roles("admin", "operator"))):
+    order_id = resource_id("WO")
+    fingerprint = None
+    if payload.request_key:
+        key = (user.id + ":" + payload.request_key).encode()
+        order_id = "WO-" + hashlib.sha256(key).hexdigest()[:28]
+        fingerprint = hashlib.sha256(payload.model_dump_json(exclude={"request_key"}).encode()).hexdigest()
+
+    def previous_receipt():
+        if not fingerprint:
+            return None
+        entry = db.get(WorkOrderWorkflow, order_id)
+        if not entry:
+            return None
+        if entry.details.get("requestFingerprint") != fingerprint:
+            raise HTTPException(409, "这次提交的内容已变更，请核对原工单后重新提交")
+        return envelope({"id": order_id, "status": db.get(WorkOrder, order_id).status})
+
     anomaly = None
+    if payload.anomaly_id:
+        # Serialize the active-order check across distinct submissions on SQLite and PostgreSQL.
+        db.execute(update(Anomaly).where(Anomaly.id == payload.anomaly_id).values(status=Anomaly.status))
+    previous = previous_receipt()
+    if previous:
+        return previous
     if payload.anomaly_id:
         anomaly = db.get(Anomaly, payload.anomaly_id)
         if not anomaly:
@@ -357,16 +427,25 @@ def create_work_order(request: Request, payload: WorkOrderCreate, db: Session = 
         duplicate = db.scalar(select(WorkOrder).where(WorkOrder.anomaly_id == payload.anomaly_id, WorkOrder.status.not_in(["已关闭", "已取消"])))
         if duplicate:
             raise HTTPException(status_code=409, detail=f"该异常已有未关闭工单 {duplicate.id}")
-    values = payload.model_dump(exclude={"reviewer", "requirements", "initial_status"})
+    values = payload.model_dump(exclude={"reviewer", "requirements", "initial_status","request_key"})
     if values.get("due_at") is not None:
         value = values["due_at"]
         values["due_at"] = value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
-    row = WorkOrder(id=resource_id("WO"), status=payload.initial_status, **values)
+    row = WorkOrder(id=order_id, status=payload.initial_status, **values)
     if anomaly:
         anomaly.status = "已转工单"
     db.add(row)
-    db.flush()
+    try:
+        db.flush()
+    except IntegrityError:
+        db.rollback()
+        previous = previous_receipt()
+        if previous:
+            return previous
+        raise
     details = {**default_details(), "reviewer": payload.reviewer, "requirements": payload.requirements}
+    if fingerprint:
+        details["requestFingerprint"] = fingerprint
     db.add(WorkOrderWorkflow(work_order_id=row.id, revision=1, details=details))
     db.add(AuditLog(actor_id=user.id, action="work_order.create", resource_type="work_order",
                     resource_id=row.id, detail=row.title, request_id=request.state.request_id))
@@ -376,7 +455,7 @@ def create_work_order(request: Request, payload: WorkOrderCreate, db: Session = 
 
 @app.patch("/api/v1/work-orders/{work_order_id}")
 def update_work_order(request: Request, work_order_id: str, payload: WorkOrderUpdate, db: Session = Depends(get_db), user: User = Depends(require_roles("admin", "operator"))):
-    row = db.get(WorkOrder, work_order_id)
+    row = db.scalar(select(WorkOrder).where(WorkOrder.id == work_order_id, visible_order(user)))
     if not row: raise HTTPException(status_code=404, detail="工单不存在")
     if payload.status and payload.status != row.status and payload.status not in WORK_ORDER_TRANSITIONS.get(row.status, set()):
         raise HTTPException(status_code=409, detail=f"工单状态不能从“{row.status}”直接变更为“{payload.status}”")
@@ -384,6 +463,10 @@ def update_work_order(request: Request, work_order_id: str, payload: WorkOrderUp
     revision = workflow.revision if workflow else 0
     if payload.expected_revision is not None and payload.expected_revision != revision:
         raise HTTPException(409, "工单已被其他人员更新，请刷新后核对再保存")
+    if workflow and (workflow.details.get("energySource") or workflow.details.get("scenarioSource")):
+        energy_station_for(db, user, (workflow.details.get("energySource") or workflow.details["scenarioSource"])["site"])
+        if payload.status == "已关闭" and (workflow.details.get("reviewer") != user.name or row.owner == user.name):
+            raise HTTPException(403, "该场站工单需由已指定的独立验收人员关闭")
     details = validate_update(row, workflow.details if workflow else default_details(), payload)
     if workflow:
         result = db.execute(update(WorkOrderWorkflow).where(
@@ -452,13 +535,13 @@ def system_readiness(db: Session = Depends(get_db), _: User = Depends(current_us
         {"id": "database", "name": "业务数据库", "status": database_status, "latencyMs": database_latency_ms, "detail": database_detail},
         {"id": "auth", "name": "身份认证与 RBAC", "status": "healthy", "detail": "JWT 校验、角色权限和接口限流已启用。"},
         {"id": "drone", "name": "无人机证据适配器", "status": "demo", "detail": "支持任务包与 REST 适配；当前为只读演示，不下发飞控指令。"},
-        {"id": "vision-model", "name": "热红外检测模型", "status": "healthy" if vision_ready else "degraded", "detail": "Sentinel Thermal YOLO11n v1 权重与推理依赖可用。" if vision_ready else "模型卡可读，但本地推理依赖或权重缺失。"},
-        {"id": "ai", "name": "AI 推理服务", "status": "demo" if default_provider_id(settings) == "demo" else "healthy", "detail": "当前使用内置演示解释器。" if default_provider_id(settings) == "demo" else f"默认模型路由：{default_provider_id(settings)}。"},
+        {"id": "vision-model", "name": "热红外检测模型", "status": "healthy" if vision_ready else "degraded", "detail": f"{vision_manifest['model']['model_id']} 权重与推理依赖可用。" if vision_ready else "模型卡可读，但本地推理依赖或权重缺失。"},
+        {"id": "ai", "name": "AI 推理服务", "status": "demo" if default_provider_id(settings) == "demo" else "healthy", "detail": "当前使用内置演示解释器。" if default_provider_id(settings) == "demo" else f"默认模型路由已配置：{default_provider_id(settings)}；本检查不发起外部模型调用。"},
         {"id": "storage", "name": "证据存储", "status": "demo", "detail": "演示资产可用；生产环境应接入对象存储、校验和与保留策略。"},
         {"id": "workflow", "name": "业务数据一致性", "status": workflow_status, "detail": workflow_detail},
     ]
     return envelope({
-        "overall": "degraded" if database_status == "degraded" or workflow_status == "degraded" else "healthy",
+        "overall": "degraded" if database_status == "degraded" or workflow_status == "degraded" or not vision_ready else "healthy",
         "checkedAt": checked_at.isoformat(),
         "services": services,
         "safetyBoundary": "平台健康不等于飞行器适航。起飞前仍须由飞手在厂商地面站确认电池、GNSS、遥控链路、禁飞区与天气。",
@@ -544,7 +627,8 @@ def registered_models(_: User = Depends(current_user)):
 @limiter.limit("30/minute")
 def predict_module_power(request: Request, payload: PowerPredictionRequest, user: User = Depends(current_user), db: Session = Depends(get_db)):
     try:
-        result = predict_power(payload.as_model_features())
+        with interactive_inference(db):
+            result = predict_power(payload.as_model_features())
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except MultiModelRuntimeUnavailable as exc:
@@ -563,7 +647,8 @@ async def predict_cell_anomaly(request: Request, image: UploadFile = File(...), 
     if not content or len(content) > 10 * 1024 * 1024:
         raise HTTPException(status_code=413 if content else 422, detail="图像为空或超过 10 MB")
     try:
-        result = predict_cell_image(content)
+        with interactive_inference(db):
+            result = await run_in_threadpool(predict_cell_image, content)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except (MultiModelRuntimeUnavailable, OSError) as exc:
@@ -590,7 +675,8 @@ async def predict_visible_image(
     if not content or len(content) > 15 * 1024 * 1024:
         raise HTTPException(status_code=413 if content else 422, detail="图像为空或超过 15 MB")
     try:
-        result = await run_in_threadpool(predict_visible_defect, content, suffix, confidence, iou)
+        with interactive_inference(db):
+            result = await run_in_threadpool(predict_visible_defect, content, suffix, confidence, iou)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except MultiModelRuntimeUnavailable as exc:
@@ -617,7 +703,8 @@ async def predict_panel_image(
     if not content or len(content) > 15 * 1024 * 1024:
         raise HTTPException(status_code=413 if content else 422, detail="图像为空或超过 15 MB")
     try:
-        result = await run_in_threadpool(predict_panel_segmentation, content, suffix, confidence, iou)
+        with interactive_inference(db):
+            result = await run_in_threadpool(predict_panel_segmentation, content, suffix, confidence, iou)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except MultiModelRuntimeUnavailable as exc:
@@ -635,7 +722,8 @@ async def predict_grid_fault(request: Request, waveform: UploadFile = File(...),
     if not content or len(content) > 30 * 1024 * 1024:
         raise HTTPException(status_code=413 if content else 422, detail="CSV 为空或超过 30 MB")
     try:
-        result = predict_fault_csv(content)
+        with interactive_inference(db):
+            result = await run_in_threadpool(predict_fault_csv, content)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except MultiModelRuntimeUnavailable as exc:
@@ -667,7 +755,8 @@ async def predict_thermal_image(
     if not signature_valid:
         raise HTTPException(status_code=422, detail="文件内容与图像格式不匹配")
     try:
-        result = await run_in_threadpool(predict_image, content, suffix, confidence, iou)
+        with interactive_inference(db):
+            result = await run_in_threadpool(predict_image, content, suffix, confidence, iou)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except ModelRuntimeUnavailable as exc:

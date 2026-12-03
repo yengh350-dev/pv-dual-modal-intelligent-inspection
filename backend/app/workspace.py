@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from .config import get_settings
 from .database import get_db
+from .work_order_workflow import orders_with_site, visible_order
 from .models import Anomaly, AuditLog, Mission, User, WorkOrder
 from .security import current_user
 
@@ -64,13 +65,12 @@ class WorkspaceResponse(BaseModel):
     data: WorkspaceData
 
 
-def queries(site):
+def queries(site, user):
     events = select(Anomaly, Mission.site).join(Mission, Anomaly.mission_id == Mission.id)
-    orders = select(WorkOrder, Mission.site).outerjoin(Anomaly, WorkOrder.anomaly_id == Anomaly.id).outerjoin(Mission, Anomaly.mission_id == Mission.id)
+    orders = orders_with_site(site).where(visible_order(user))
     missions = select(Mission)
     if site:
         events = events.where(Mission.site == site)
-        orders = orders.where(Mission.site == site)
         missions = missions.where(Mission.site == site)
     return events, orders, missions
 
@@ -89,7 +89,7 @@ def workspace(
     db: Session = Depends(get_db), user: User = Depends(current_user),
 ):
     now = datetime.now(timezone.utc)
-    events, orders, missions = queries(site)
+    events, orders, missions = queries(site, user)
     # "Mine" is an assignment filter, not an authorization boundary. Existing
     # schema stores assignee names, so identity must come from the server user.
     if mine:
@@ -129,17 +129,21 @@ def workspace(
         actions = {"待排程": "排程派发", "已派发": "开始处理", "处理中": "继续处置", "待验收": "执行验收"}
         for order, station in rows:
             items.append(QueueItem(id=order.id, kind="order", title=order.title, site=station,
-                location=order.anomaly_id or "独立工单 · 未关联场站", status=order.status,
+                location=order.anomaly_id or ("巡检证据派单" if station else "独立工单 · 未关联场站"), status=order.status,
                 severity={"紧急": "critical", "高": "high", "中": "medium"}.get(order.priority, "low"),
                 owner=order.owner, dueAt=timestamp(order.due_at),
                 overdue=bool(order.due_at and timestamp(order.due_at) < now.isoformat()),
                 createdAt=timestamp(order.created_at), action=actions.get(order.status, "查看工单"),
                 path=path("/work-orders", order=order.id)))
     logs = select(AuditLog).order_by(AuditLog.created_at.desc(), AuditLog.id).limit(8)
+    if user.role != "admin":
+        visible_ids = select(WorkOrder.id).where(visible_order(user))
+        logs = logs.where(AuditLog.resource_type.not_in(("energy_case", "energy_station", "station_scenario")),
+            or_(AuditLog.resource_type != "work_order", AuditLog.resource_id.in_(visible_ids)))
     # A selected station only exposes audit records tied to its resources.
     if site:
         event_ids = select(Anomaly.id).join(Mission).where(Mission.site == site)
-        order_ids = select(WorkOrder.id).join(Anomaly).join(Mission).where(Mission.site == site)
+        order_ids = orders_with_site(site).with_only_columns(WorkOrder.id)
         logs = logs.where(or_(
             (AuditLog.resource_type == "mission") & AuditLog.resource_id.in_(select(Mission.id).where(Mission.site == site)),
             (AuditLog.resource_type == "anomaly") & AuditLog.resource_id.in_(event_ids),
@@ -155,7 +159,7 @@ def workspace(
 @router.get("/search")
 def search(q: str = Query(..., min_length=2, max_length=100),
            limit: int = Query(8, ge=1, le=20), db: Session = Depends(get_db),
-           _: User = Depends(current_user)):
+           user: User = Depends(current_user)):
     term = q.strip()
     if len(term) < 2:
         return {"data": []}
@@ -163,7 +167,7 @@ def search(q: str = Query(..., min_length=2, max_length=100),
     def matches(*fields):
         return or_(*(field.icontains(term, autoescape=True) for field in fields))
     results = []
-    for row in db.scalars(select(WorkOrder).where(matches(WorkOrder.id, WorkOrder.title, WorkOrder.owner))
+    for row in db.scalars(select(WorkOrder).where(visible_order(user), matches(WorkOrder.id, WorkOrder.title, WorkOrder.owner))
                           .order_by(WorkOrder.created_at.desc(), WorkOrder.id).limit(limit)):
         results.append({"id": row.id, "kind": "order", "title": row.title, "status": row.status,
                         "path": path("/work-orders", order=row.id)})

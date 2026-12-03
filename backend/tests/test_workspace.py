@@ -73,6 +73,18 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(data["counts"]["acceptance"], 0)
         self.assertEqual(data["counts"]["review"], 3)
 
+    def test_order_list_scope_matches_workspace_and_keeps_closed_records(self):
+        def order_ids(**params):
+            response = self.client.get("/api/v1/work-orders", params=params)
+            self.assertEqual(response.status_code, 200, response.text)
+            return {item["id"] for item in response.json()["data"]}
+
+        self.assertEqual(order_ids(), {"W-LATE", "W-CLOSED", "W-ACCEPT", "W-FREE"})
+        self.assertEqual(order_ids(site="甲"), {"W-LATE", "W-CLOSED"})
+        self.assertEqual(order_ids(site="乙", mine=True), set())
+        self.assertEqual(order_ids(mine=True, owner="执行乙"), {"W-LATE", "W-CLOSED", "W-FREE"})
+        self.assertEqual(order_ids(site="不存在"), set())
+
     def test_pagination_is_stable_and_out_of_range_is_empty(self):
         first, second = self.read(page_size=1), self.read(page_size=1, page=2)
         self.assertEqual(first["items"][0]["id"], "E-CRIT")

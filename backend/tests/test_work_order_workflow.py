@@ -53,6 +53,18 @@ class WorkOrderWorkflowTests(unittest.TestCase):
         self.assertTrue(order["history"])
         self.assertFalse(any(item["done"] for item in order["checklist"]))
 
+    def test_dispatch_retry_returns_one_persisted_receipt(self):
+        key = "evidence-order-retry-001"
+        fields = dict(request_key=key, anomaly_id="EVT-TEST", requirements="记录接线端实测电流")
+        first = self.create(**fields)
+        replay = self.create(**fields)
+        self.assertEqual(first["id"], replay["id"])
+        self.assertEqual(replay["requirements"], fields["requirements"])
+        self.assertEqual(len(replay["history"]), 1)
+        conflict = self.client.post("/api/v1/work-orders", json={
+            "title":"更换作业内容", "owner":"执行人员", **fields})
+        self.assertEqual(conflict.status_code, 409)
+
     def test_due_date_preserves_local_offset_as_utc(self):
         order = self.create(due_at="2026-12-01T17:00:00+08:00")
         self.assertEqual(order["dueAt"], "2026-12-01T09:00:00+00:00")

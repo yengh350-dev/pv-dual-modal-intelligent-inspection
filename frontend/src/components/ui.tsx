@@ -110,7 +110,8 @@ export function Drawer({ open, title, onClose, children, width = 'normal' }: Pro
   );
 }
 
-export function PageHeader({ eyebrow, title, description, actions }: { eyebrow: string; title: string; description: string; actions?: ReactNode }) {
+export function PageHeader({ eyebrow, title, description, actions, compact = false }: { eyebrow: string; title: string; description: string; actions?: ReactNode; compact?: boolean }) {
+  if (compact) return actions ? <div className="resource-toolbar" aria-label={`${title}操作`}>{actions}</div> : null;
   const context = pageHeaderContext[title] ?? { primaryLabel: '当前场站', primaryValue: '盐城一期光伏场', secondaryLabel: '数据状态', secondaryValue: '已同步', state: '系统正常', tone: 'good' as const };
   return (
     <header className="page-header" aria-label={`${title}工作栏`}>

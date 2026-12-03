@@ -1,0 +1,34 @@
+{
+  "createdAt": "2026-10-10T22:14:59.462883+00:00",
+  "model": {
+    "modelId": "sentinel_thermal_yolo11n_precision_v2",
+    "weightsSha256": "d7f7ecff0192fd9cbfb360926eecf8db38cfbb5e3359dc01d61bc3fbc2050ae2",
+    "modelCardSha256": "8e9412e4b271e3e789d0781dd74b8ff06b6deb9e43f5487c2f8329b9eeafb457",
+    "imageSize": 416
+  },
+  "policy": {
+    "id": "thermal-hotspot-sahi-1.0",
+    "sliceSize": 320,
+    "overlap": 0.2,
+    "mergeIoU": 0.5,
+    "maxSlices": 64,
+    "batchSize": 4,
+    "maxDetections": 300,
+    "extraClass": "hotspot",
+    "standardPrediction": true
+  },
+  "policySha256": "cee1b6b313d72ca6479307ea3082bd04c0124f01df5cdd5ecea08b2a06a7d831",
+  "gate": {
+    "minimumHotspotRecallGain": 0.05,
+    "maximumHotspotPrecisionLoss": 0.02,
+    "minimumHotspotPrecision": 0.7,
+    "maximumLatencyRatio": 12.0,
+    "otherClassesMustNotRegress": true
+  },
+  "confidence": 0.4,
+  "nmsIoU": 0.7,
+  "matchIoU": 0.5,
+  "newWeightsTrained": false,
+  "fieldValidated": false,
+  "defaultRuntimeChanged": false
+}

@@ -25,6 +25,7 @@ export async function getIdentity() {
 }
 export interface ServerMission {
   id: string; name: string; site: string; aircraft: string; payload: string;
+  surveyRevision?: number; routeSurveyRevision?: number | null;
   status: string; coverage: number; quality: number; frames: number; startedAt: string;
 }
 export async function getMissionList(options: { page: number; q?: string; status?: string }, signal?: AbortSignal) {

@@ -1,5 +1,5 @@
 from functools import lru_cache
-from typing import List, Union
+from typing import List, Literal, Union
 
 from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -24,13 +24,18 @@ class Settings(BaseSettings):
     openai_model: str = "gpt-5.6-terra"
     deepseek_base_url: str = "https://api.deepseek.com"
     deepseek_api_key: str = ""
-    deepseek_model: str = "deepseek-v4-flash"
+    deepseek_model: str = "deepseek-flash"
     doubao_base_url: str = "https://ark.cn-beijing.volces.com/api/v3"
     doubao_api_key: str = ""
     doubao_model: str = "doubao-seed-2-1-pro-260628"
     qwen_base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
     qwen_api_key: str = ""
     qwen_model: str = "qwen-plus"
+    media_enabled: bool = False
+    media_aircraft: Literal["DJI Air 3", "DJI Air 3S"] = "DJI Air 3S"
+    media_stream_name: str = Field(default="air3-01", pattern=r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
+    media_publish_token: str = ""
+    media_cookie_secure: bool = True
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
@@ -43,8 +48,11 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def reject_development_secret_in_production(self):
-        if self.app_env.lower() in {"production", "prod"} and self.jwt_secret.startswith("development-only"):
-            raise ValueError("生产环境必须配置独立 JWT_SECRET")
+        if self.app_env.lower() in {"production", "prod"}:
+            if self.jwt_secret.startswith("development-only") or len(self.jwt_secret.encode()) < 32:
+                raise ValueError("生产环境必须配置独立且至少 32 字节的随机 JWT_SECRET")
+            if "*" in self.allowed_origins:
+                raise ValueError("生产环境必须指定明确的前端来源，不能使用通配符")
         return self
 
 

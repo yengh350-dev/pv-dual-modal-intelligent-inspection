@@ -55,6 +55,144 @@ class LiveInspectionTests(unittest.TestCase):
             "owner":"执行人员","reviewer":"验收人员","priority":"中",
             "due_at":(datetime.now(timezone.utc)+timedelta(days=1)).isoformat(), **fields})
 
+    def test_review_keeps_original_survey_on_order(self):
+        from app.models import WorkOrderWorkflow
+        from test_site_geometry import document, rect
+        survey = document()
+        survey["survey"]["site"] = "测试场站"
+        url = "/api/v1/missions/MSN-LIVE/spatial"
+        response = self.client.post(url+"/surveys",json={"baseRevision":0,"document":survey})
+        self.assertEqual(response.status_code,201,response.text)
+        evidence = self.snapshot().json()["data"]
+        self.assertEqual(self.dispatch(evidence,panel={"surveyRevision":1,"panelId":"无此编号"}).status_code,422)
+        result = self.dispatch(evidence,panel={"surveyRevision":1,"panelId":"A"})
+        self.assertEqual(result.status_code,200,result.text)
+        order_id = result.json()["data"]["id"]
+        change = {"baseRevision":1,"featureId":"A","feature":rect("A","panel",8,4,2,2,10,row="R",position=1),
+                  "note":"现场重新测量","record":{"source":"现场量测","surveyedOn":"2025-02-02","horizontalErrorM":.1}}
+        self.assertEqual(self.client.post(url+"/changes",json=change).status_code,201)
+        snapshot = self.db.get(WorkOrderWorkflow,order_id).details["surveyPanel"]
+        self.assertEqual(snapshot["surveyRevision"],1)
+        self.assertAlmostEqual(snapshot["coordinate"][0],121+5/96000)
+
+    def review(self, observation, decision, revision=0, index=0, note="现场核对组件边缘的反光"):
+        return self.client.put(f"/api/v1/live/observations/{observation['id']}/candidates/{index}/review",
+                               json={"decision": decision, "revision": revision, "note": note})
+
+    def test_review_history_replay_reopen_and_dispatch(self):
+        self.prediction["detections"] *= 2
+        self.prediction["count"] = 2
+        obs = self.snapshot().json()["data"]
+        result = self.review(obs, "dismissed").json()["data"]
+        self.assertEqual(result["reviewSummary"]["pending"], 1)
+        self.assertEqual(self.review(obs, "dismissed").json()["data"], result)
+        self.assertEqual(self.review(obs, "recapture").status_code, 409)
+        self.assertEqual(self.dispatch(obs, review_revision=0).status_code, 409)
+        self.assertEqual(self.dispatch(obs).status_code, 409)
+        self.assertEqual(self.review(obs, "recapture", 1).status_code, 409)
+        self.assertEqual(self.review(obs, "pending", 1).status_code, 200)
+        self.assertEqual(self.dispatch(obs, review_revision=2).status_code, 200)
+        self.assertEqual(self.review(obs, "recapture", index=1).status_code, 200)
+        detail = self.client.get("/api/v1/live/observations/"+obs["id"]).json()["data"]
+        self.assertEqual(detail["reviewSummary"], dict(pending=0, dismissed=0, recapture=1, dispatched=1, legacyFrameOrder=False))
+        self.assertEqual([(r["decision"], r["revision"]) for r in detail["reviewHistory"]],
+                         [("dismissed", 1), ("pending", 2), ("dispatched", 3), ("recapture", 1)])
+        self.assertTrue(all(r["actorName"]==self.user.name and r["at"].endswith("+00:00") for r in detail["reviewHistory"]))
+        self.assertEqual(self.review(obs, "pending", 3).status_code, 409)
+        self.assertEqual(self.client.get("/api/v1/live/observations").json()["data"][0]["reviewSummary"], detail["reviewSummary"])
+
+    def test_review_invalid_index_reason_role_and_legacy(self):
+        obs = self.snapshot().json()["data"]
+        self.assertEqual(self.review(obs, "dismissed", index=-1).status_code, 422)
+        self.assertEqual(self.review(obs, "dismissed", index=1).status_code, 422)
+        self.assertEqual(self.review(obs, "dismissed", note="    ").status_code, 422)
+        self.user.role = "viewer"
+        self.assertEqual(self.review(obs, "dismissed").status_code, 403)
+        self.user.role = "admin"
+        order = WorkOrder(id="legacy-order", title="旧工单", owner="历史", priority="中", status="已派发")
+        self.db.add(order)
+        self.db.flush()
+        self.db.get(LiveObservation, obs["id"]).work_order_id = order.id
+        self.db.commit()
+        self.assertEqual(self.review(obs, "dismissed").status_code, 409)
+        s = self.client.get("/api/v1/live/observations").json()["data"][0]["reviewSummary"]
+        self.assertTrue(s["legacyFrameOrder"])
+        self.assertIsNone(s["pending"])
+
+    def test_dispatch_racing_with_rejection_preserves_one_decision(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from tempfile import TemporaryDirectory
+        from threading import Barrier, local
+        from pathlib import Path
+        from app.models import CandidateReview, CandidateOrder
+
+        obs = self.snapshot().json()["data"]
+        self.db.commit()
+        with TemporaryDirectory() as directory:
+            engine = create_engine("sqlite:///"+str(Path(directory)/"shared.sqlite"))
+            source, target = self.engine.raw_connection(), engine.raw_connection()
+            try:
+                source.driver_connection.backup(target.driver_connection)
+            finally:
+                source.close()
+                target.close()
+            def get_session():
+                with Session(engine) as session:
+                    yield session
+            app.dependency_overrides[get_db] = get_session
+            actor = User(id="live-user", name="测试人员", role="admin")
+            app.dependency_overrides[current_user] = lambda: actor
+            race, thread = Barrier(2), local()
+            def align_reads(conn, cursor, sql, params, ctx, many):
+                if ("FROM observation_candidate_reviews" in sql and "LIMIT" in sql
+                        and "ORDER BY" in sql and not getattr(thread, "aligned", False)):
+                    thread.aligned = True
+                    race.wait(5)
+            event.listen(engine, "after_cursor_execute", align_reads)
+            try:
+                with ThreadPoolExecutor(max_workers=2) as pool:
+                    dispatch = pool.submit(self.dispatch, obs, review_revision=0)
+                    dismiss = pool.submit(self.review, obs, "dismissed")
+                    statuses = [dispatch.result().status_code, dismiss.result().status_code]
+                self.assertEqual(statuses.count(200), 1, statuses)
+                self.assertTrue(all(status in (200, 409, 503) for status in statuses))
+                with Session(engine) as db:
+                    entries = db.scalars(select(CandidateReview)).all()
+                    self.assertEqual(len(entries), 1)
+                    expected = 1 if entries[0].decision=="dispatched" else 0
+                    self.assertEqual(db.scalar(select(func.count()).select_from(CandidateOrder)), expected)
+                    self.assertEqual(db.scalar(select(func.count()).select_from(WorkOrder)), expected)
+            finally:
+                event.remove(engine, "after_cursor_execute", align_reads)
+                engine.dispose()
+
+    def test_recapture_filter_finds_old_frames_and_ignores_superseded_requests(self):
+        obs = self.snapshot().json()["data"]
+        self.snapshot()
+        self.review(obs, "recapture")
+        query = {"mission_id":"MSN-LIVE", "recapture_only":"true", "limit":1}
+        get = lambda: self.client.get("/api/v1/live/observations", params=query).json()["data"]
+        self.assertEqual([o["id"] for o in get()], [obs["id"]])
+        self.review(obs, "pending", revision=1)
+        self.assertEqual(get(), [])
+        self.review(obs, "recapture", revision=2)
+        self.assertEqual(get()[0]["reviewSummary"]["recapture"], 1)
+
+    def test_cursor_preserves_tied_timestamps_and_scopes(self):
+        ids = [self.snapshot().json()["data"]["id"] for _ in range(3)]
+        for oid in ids:
+            self.db.get(LiveObservation, oid).created_at = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        self.db.commit()
+        url = "/api/v1/live/observations"
+        page = self.client.get(url, params={"limit": 2, "mission_id":"MSN-LIVE"}).json()
+        self.assertEqual([o["id"] for o in page["data"]], sorted(ids, reverse=True)[:2])
+        self.assertNotIn("imageData", page["data"][0])
+        self.assertNotIn("prediction", page["data"][0])
+        next_page = self.client.get(url, params={"before":page["nextCursor"], "limit":2}).json()
+        self.assertEqual([o["id"] for o in next_page["data"]], [min(ids)])
+        self.assertIsNone(next_page["nextCursor"])
+        self.assertEqual(self.client.get(url, params={"before":ids[0], "mission_id":"OTHER"}).status_code, 422)
+
     def test_snapshot_is_immutable_and_has_exact_server_prediction(self):
         response = self.snapshot()
         self.assertEqual(response.status_code,201,response.text)
@@ -103,6 +241,35 @@ class LiveInspectionTests(unittest.TestCase):
         self.assertEqual(order["status"],"已派发")
         self.assertEqual(self.db.scalar(select(func.count()).select_from(WorkOrder)),1)
         self.assertEqual(self.db.scalar(select(func.count()).select_from(AuditLog).where(AuditLog.action=="live.dispatch")),1)
+
+    def test_two_candidates_keep_independent_orders_and_site_activity(self):
+        self.prediction["detections"].append({**self.prediction["detections"][0], "className":"diode"})
+        self.prediction["count"] = 2
+        observation = self.snapshot().json()["data"]
+        first = self.dispatch(observation, detection_index=1).json()["data"]["id"]
+        second = self.dispatch(observation, detection_index=0).json()["data"]["id"]
+        self.assertNotEqual(first, second)
+        self.assertEqual(self.dispatch(observation, detection_index=1).json()["data"], {"existing":True, "id":first})
+        detail = self.client.get("/api/v1/live/observations/"+observation["id"]).json()["data"]
+        self.assertEqual(detail["workOrderId"], first)
+        self.assertEqual(detail["candidateOrders"], [{"detectionIndex":0,"workOrderId":second},
+                                                     {"detectionIndex":1,"workOrderId":first}])
+        orders = self.client.get("/api/v1/work-orders", params={"site":"测试场站"}).json()["data"]
+        self.assertEqual({(o["id"],o["detectionIndex"]) for o in orders}, {(first,1),(second,0)})
+        queue = self.client.get("/api/v1/workspace", params={"queue":"orders","site":"测试场站"}).json()["data"]
+        self.assertEqual(queue["counts"]["orders"], 2)
+        self.assertEqual({x["resourceId"] for x in queue["activity"] if x["action"]=="live.dispatch"}, {first,second})
+        self.assertEqual(self.client.get("/api/v1/work-orders",params={"site":"另一场站"}).json()["data"], [])
+
+    def test_legacy_whole_frame_order_is_preserved(self):
+        observation = self.snapshot().json()["data"]
+        order = WorkOrder(id="WO-OLD",title="历史",owner="测试",priority="中",status="已派发")
+        self.db.add(order)
+        self.db.flush()
+        self.db.get(LiveObservation, observation["id"]).work_order_id = order.id
+        self.db.commit()
+        self.assertEqual(self.dispatch(observation).json()["data"], {"existing":True,"id":"WO-OLD"})
+        self.assertEqual(self.client.get("/api/v1/work-orders",params={"site":"测试场站"}).json()["data"][0]["id"], "WO-OLD")
 
     def test_empty_detections_cannot_dispatch(self):
         self.thermal.return_value = {**self.prediction,"count":0,"detections":[]}

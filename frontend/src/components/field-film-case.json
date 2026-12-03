@@ -1,0 +1,52 @@
+{
+  "bad": {
+    "sync": 310,
+    "error": 6.2,
+    "frames": 1,
+    "confidence": 0.94,
+    "score": 47,
+    "dispatch": false,
+    "status": "blocked",
+    "blockers": [
+      "重投影误差 6.2 px 超过 5.0 px 门槛",
+      "时间偏差 310 ms 超过 250 ms 门槛",
+      "热异常仅出现于单帧，缺少跨帧持续性证据"
+    ],
+    "version": "evidence-gate-2.0.0"
+  },
+  "good": {
+    "sync": 24,
+    "error": 1.7,
+    "frames": 6,
+    "confidence": 0.94,
+    "score": 91,
+    "dispatch": true,
+    "status": "pass",
+    "blockers": [],
+    "version": "evidence-gate-2.0.0"
+  },
+  "readings": [
+    {
+      "name": "作业前",
+      "target": 72.4,
+      "reference": 53.8,
+      "sun": 784,
+      "delta": 18.6
+    },
+    {
+      "name": "云影下初测",
+      "target": 40.5,
+      "reference": 38.4,
+      "sun": 254,
+      "delta": 2.1
+    },
+    {
+      "name": "现场补测",
+      "target": 51.4,
+      "reference": 48.6,
+      "sun": 772,
+      "delta": 2.8
+    }
+  ],
+  "reduction": 15.8
+}

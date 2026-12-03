@@ -1,8 +1,12 @@
 """Validate visual inputs and preserve a single original-image coordinate system."""
+import hashlib
 import io
+import struct
+import re
+from datetime import datetime
 import math
 
-from PIL import Image, JpegImagePlugin, PngImagePlugin, UnidentifiedImageError
+from PIL import Image, ImageOps, JpegImagePlugin, PngImagePlugin, UnidentifiedImageError
 
 
 def open_raster(content):
@@ -13,6 +17,51 @@ def open_raster(content):
     if content.startswith(b"\xff\xd8\xff"):
         return JpegImagePlugin.JpegImageFile(source)
     raise UnidentifiedImageError("Only JPEG and PNG are supported")
+
+
+def oriented_rgb(content):
+    with open_raster(content) as source:
+        if source.width * source.height > 16_000_000:
+            raise ValueError("图像超过 1600 万像素")
+        source.load()
+        return ImageOps.exif_transpose(source).convert("RGB")
+
+
+def file_capture_time(content):
+    """Read only original-capture tags. A camera's local time is not a shared clock."""
+    def field(tags, key):
+        value = tags.get(key, "")
+        if isinstance(value, bytes):
+            value = value.decode("ascii", errors="replace")
+        return value.strip(" \x00") if isinstance(value, str) else ""
+    try:
+        with open_raster(content) as source:
+            exif = source.getexif()
+            tags = exif.get_ifd(0x8769) if 0x8769 in exif else exif
+            date = field(tags, 0x9003)
+            if not re.fullmatch(r"[0-9]{4}:[0-9]{2}:[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}", date):
+                return None
+            local = datetime.strptime(date, "%Y:%m:%d %H:%M:%S").isoformat()
+            sub = field(tags, 0x9291)
+            offset = field(tags, 0x9011)
+            if re.fullmatch(r"[0-9]{1,9}", sub):
+                local += "." + sub
+            if not re.fullmatch(r"[+-](?:(?:0[0-9]|1[0-3]):[0-5][0-9]|14:00)", offset):
+                offset = None
+            return {"localTime":local, "utcOffset":offset}
+    except (OSError, ValueError, KeyError, TypeError, IndexError, SyntaxError, struct.error):
+        return None
+
+
+def pixel_identity(content):
+    """SHA-256 over the exact oriented RGB8 input, including its dimensions."""
+    with oriented_rgb(content) as image:
+        digest = hashlib.sha256(b"RGB8-v1\0" + struct.pack(">II", *image.size))
+        rows = max(1, (1024 * 1024) // (3 * image.width))
+        for top in range(0, image.height, rows):
+            with image.crop((0, top, image.width, min(image.height, top + rows))) as strip:
+                digest.update(strip.tobytes())
+        return digest.hexdigest(), image.width, image.height
 
 
 def validate_visual_input(content, suffix, confidence, iou):

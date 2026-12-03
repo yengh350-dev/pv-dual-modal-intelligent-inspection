@@ -1,0 +1,17 @@
+{
+  "actualAPI": true,
+  "actualWeights": true,
+  "acceptedTask": "998852e5-3c7b-4ef5-9bf0-39a31e9c42ab",
+  "rejectedTask": "97071280-ed17-4db5-bd01-178c8e452509",
+  "thermalCandidates": 3,
+  "lightDarkMobile": true,
+  "overflow": false,
+  "consoleErrors": [],
+  "httpErrors": [],
+  "correctionOriginalsLoaded": true,
+  "browserSubmission": {
+    "id": "4b1e5177-25ce-4200-b25e-5c7ac3287f1c",
+    "thermalCandidates": 5,
+    "reviewHref": "/command-center?mission=MSN-240902-038&observation=OBS-28ca0106215544f5b0cb"
+  }
+}

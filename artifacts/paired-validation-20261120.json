@@ -1,0 +1,559 @@
+{
+  "date": "2026-11-20",
+  "dataset": "DM-PV",
+  "datasetRevision": "13a6e7a46f750d429194101c15e269152a35c6e2",
+  "purpose": "local workflow and spatial sensitivity checks",
+  "independentFieldGroundTruth": false,
+  "retrainedWeights": false,
+  "registrationVersion": "image-registration-1.3",
+  "associationVersion": "spatial-association-3.0",
+  "confidence": 0.4,
+  "cases": [
+    {
+      "rgb": "000075",
+      "thermal": "000075",
+      "registrationState": "accepted",
+      "method": "loftr_outdoor_cpu",
+      "reasons": [],
+      "rmseThermalPx": 1.8737820991503602,
+      "holdout": {
+        "status": "passed",
+        "testedCount": 1613,
+        "totalCount": 1613,
+        "testedSectors": 4,
+        "folds": [
+          {
+            "sector": 0,
+            "testCount": 344,
+            "trainCount": 1269,
+            "status": "passed",
+            "medianThermalPx": 3.1341548456151864,
+            "within6px": 332
+          },
+          {
+            "sector": 1,
+            "testCount": 460,
+            "trainCount": 1153,
+            "status": "passed",
+            "medianThermalPx": 2.383825439468036,
+            "within6px": 378
+          },
+          {
+            "sector": 2,
+            "testCount": 449,
+            "trainCount": 1164,
+            "status": "passed",
+            "medianThermalPx": 2.371594341846392,
+            "within6px": 383
+          },
+          {
+            "sector": 3,
+            "testCount": 360,
+            "trainCount": 1253,
+            "status": "passed",
+            "medianThermalPx": 2.5055037230095283,
+            "within6px": 272
+          }
+        ],
+        "method": "leave_one_rgb_sector_out",
+        "rgbSplitNormalized": [
+          0.55078125,
+          0.4072265625
+        ],
+        "fieldGroundTruth": false
+      },
+      "overlayHttpStatus": 200,
+      "rgbCandidates": 0,
+      "thermalCandidates": 0,
+      "spatialMatches": 0,
+      "sensitivityRadiusThermalPx": 3.1341548456151864,
+      "inputHashes": {
+        "THERMAL": "523f06c670f6b09f2893773abdd822e4d337d7574c627b8b52ebf6fc91ebc196",
+        "RGB": "cac9a6f7ca114e9c7ba514e529526486823f3c036c562c8a81025ab690c1516f"
+      }
+    },
+    {
+      "rgb": "000076",
+      "thermal": "000076",
+      "registrationState": "accepted",
+      "method": "loftr_outdoor_cpu",
+      "reasons": [],
+      "rmseThermalPx": 1.9154847533889883,
+      "holdout": {
+        "status": "passed",
+        "testedCount": 1618,
+        "totalCount": 1618,
+        "testedSectors": 4,
+        "folds": [
+          {
+            "sector": 0,
+            "testCount": 369,
+            "trainCount": 1249,
+            "status": "passed",
+            "medianThermalPx": 2.648820027685948,
+            "within6px": 304
+          },
+          {
+            "sector": 1,
+            "testCount": 440,
+            "trainCount": 1178,
+            "status": "passed",
+            "medianThermalPx": 4.259052923674948,
+            "within6px": 283
+          },
+          {
+            "sector": 2,
+            "testCount": 419,
+            "trainCount": 1199,
+            "status": "passed",
+            "medianThermalPx": 3.4781553758108967,
+            "within6px": 314
+          },
+          {
+            "sector": 3,
+            "testCount": 390,
+            "trainCount": 1228,
+            "status": "passed",
+            "medianThermalPx": 2.8970184606726774,
+            "within6px": 340
+          }
+        ],
+        "method": "leave_one_rgb_sector_out",
+        "rgbSplitNormalized": [
+          0.47578125,
+          0.5244140625
+        ],
+        "fieldGroundTruth": false
+      },
+      "overlayHttpStatus": 200,
+      "rgbCandidates": 0,
+      "thermalCandidates": 0,
+      "spatialMatches": 0,
+      "sensitivityRadiusThermalPx": 4.259052923674948,
+      "inputHashes": {
+        "THERMAL": "0a8bf0116bdb6e6362d85cd0b14701b062b6cb3e6c00f72655b53c2087f405d8",
+        "RGB": "37f4fd3af40ca1ad3e3292e577601ad15ff8d2a634bb87f9626502ffd0f614c3"
+      }
+    },
+    {
+      "rgb": "000077",
+      "thermal": "000077",
+      "registrationState": "needs_review",
+      "method": "loftr_outdoor_cpu",
+      "reasons": [
+        "SPATIAL_HOLDOUT_REQUIRES_REVIEW"
+      ],
+      "rmseThermalPx": 1.8412596124084868,
+      "holdout": {
+        "status": "needs_review",
+        "testedCount": 1508,
+        "totalCount": 1508,
+        "testedSectors": 4,
+        "folds": [
+          {
+            "sector": 0,
+            "testCount": 261,
+            "trainCount": 1247,
+            "status": "passed",
+            "medianThermalPx": 3.2228851161911782,
+            "within6px": 210
+          },
+          {
+            "sector": 1,
+            "testCount": 471,
+            "trainCount": 1037,
+            "status": "unstable",
+            "medianThermalPx": 6.844374450759793,
+            "within6px": 213
+          },
+          {
+            "sector": 2,
+            "testCount": 465,
+            "trainCount": 1043,
+            "status": "unstable",
+            "medianThermalPx": 7.725199791206073,
+            "within6px": 203
+          },
+          {
+            "sector": 3,
+            "testCount": 311,
+            "trainCount": 1197,
+            "status": "passed",
+            "medianThermalPx": 2.4392022553739237,
+            "within6px": 249
+          }
+        ],
+        "method": "leave_one_rgb_sector_out",
+        "rgbSplitNormalized": [
+          0.50078125,
+          0.3916015625
+        ],
+        "fieldGroundTruth": false
+      },
+      "overlayHttpStatus": 409,
+      "rgbCandidates": 0,
+      "thermalCandidates": 1,
+      "spatialMatches": 0,
+      "sensitivityRadiusThermalPx": null,
+      "inputHashes": {
+        "THERMAL": "602ef1a2cd4df0932c64e97a61016f1543e91309606d4684d919d0c2a2a1442e",
+        "RGB": "e59ec5c17d3833c666e84bf770262903101fd65af175f3ba8a341a5044be8ed5"
+      }
+    },
+    {
+      "rgb": "000554",
+      "thermal": "000554",
+      "registrationState": "needs_review",
+      "method": "loftr_outdoor_cpu",
+      "reasons": [
+        "SPATIAL_HOLDOUT_REQUIRES_REVIEW"
+      ],
+      "rmseThermalPx": 1.8637720978745904,
+      "holdout": {
+        "status": "needs_review",
+        "testedCount": 75,
+        "totalCount": 75,
+        "testedSectors": 4,
+        "folds": [
+          {
+            "sector": 0,
+            "testCount": 10,
+            "trainCount": 65,
+            "status": "passed",
+            "medianThermalPx": 2.685977867675998,
+            "within6px": 9
+          },
+          {
+            "sector": 1,
+            "testCount": 24,
+            "trainCount": 51,
+            "status": "passed",
+            "medianThermalPx": 3.2250051367150725,
+            "within6px": 18
+          },
+          {
+            "sector": 2,
+            "testCount": 25,
+            "trainCount": 50,
+            "status": "passed",
+            "medianThermalPx": 3.7439474941795594,
+            "within6px": 19
+          },
+          {
+            "sector": 3,
+            "testCount": 16,
+            "trainCount": 59,
+            "status": "unstable",
+            "medianThermalPx": 7.947184816062185,
+            "within6px": 6
+          }
+        ],
+        "method": "leave_one_rgb_sector_out",
+        "rgbSplitNormalized": [
+          0.26328125,
+          0.2822265625
+        ],
+        "fieldGroundTruth": false
+      },
+      "overlayHttpStatus": 409,
+      "rgbCandidates": 0,
+      "thermalCandidates": 3,
+      "spatialMatches": 0,
+      "sensitivityRadiusThermalPx": null,
+      "inputHashes": {
+        "THERMAL": "dadd4afb319bb30c403bab57dc271417eb83db2ce73e69dde8a3a1fd529ca4f3",
+        "RGB": "e55384d8ef49d6dd3499276f6396dce781acadfe4798c3fc1168c5164b54a000"
+      }
+    },
+    {
+      "rgb": "000688",
+      "thermal": "000688",
+      "registrationState": "accepted",
+      "method": "loftr_outdoor_cpu",
+      "reasons": [],
+      "rmseThermalPx": 1.890455465023834,
+      "holdout": {
+        "status": "passed",
+        "testedCount": 880,
+        "totalCount": 880,
+        "testedSectors": 4,
+        "folds": [
+          {
+            "sector": 0,
+            "testCount": 183,
+            "trainCount": 697,
+            "status": "passed",
+            "medianThermalPx": 2.0850327755775475,
+            "within6px": 157
+          },
+          {
+            "sector": 1,
+            "testCount": 252,
+            "trainCount": 628,
+            "status": "passed",
+            "medianThermalPx": 2.8092094408002475,
+            "within6px": 186
+          },
+          {
+            "sector": 2,
+            "testCount": 253,
+            "trainCount": 627,
+            "status": "passed",
+            "medianThermalPx": 3.816178133624292,
+            "within6px": 185
+          },
+          {
+            "sector": 3,
+            "testCount": 192,
+            "trainCount": 688,
+            "status": "passed",
+            "medianThermalPx": 2.639118087642809,
+            "within6px": 161
+          }
+        ],
+        "method": "leave_one_rgb_sector_out",
+        "rgbSplitNormalized": [
+          0.48828125,
+          0.2353515625
+        ],
+        "fieldGroundTruth": false
+      },
+      "overlayHttpStatus": 200,
+      "rgbCandidates": 0,
+      "thermalCandidates": 0,
+      "spatialMatches": 0,
+      "sensitivityRadiusThermalPx": 3.816178133624292,
+      "inputHashes": {
+        "THERMAL": "97eaa4c9ee28def1f6dc7589ab3e6bbff7b10942544645f5613df547da06f2af",
+        "RGB": "06d9a885c2515488f1f135a313c59bc56c26d26eea245b3c9cbb51e047411040"
+      }
+    },
+    {
+      "rgb": "001793",
+      "thermal": "001793",
+      "registrationState": "rejected",
+      "method": "loftr_outdoor_cpu",
+      "reasons": [
+        "INSUFFICIENT_GEOMETRY_SUPPORT"
+      ],
+      "rmseThermalPx": null,
+      "holdout": null,
+      "overlayHttpStatus": 409,
+      "rgbCandidates": 1,
+      "thermalCandidates": 1,
+      "spatialMatches": 0,
+      "sensitivityRadiusThermalPx": null,
+      "inputHashes": {
+        "THERMAL": "45d4fb65f91743aba72ef35083b78ef268339b9d7aa7d1d78644cc4bc8cd7c47",
+        "RGB": "caa053962f38a8711d308ff15bced7f728907119d33af48e16ab38a8b0d931d9"
+      }
+    },
+    {
+      "rgb": "001967",
+      "thermal": "001967",
+      "registrationState": "needs_review",
+      "method": "loftr_outdoor_cpu",
+      "reasons": [
+        "SPATIAL_HOLDOUT_REQUIRES_REVIEW"
+      ],
+      "rmseThermalPx": 1.8359512411042647,
+      "holdout": {
+        "status": "needs_review",
+        "testedCount": 367,
+        "totalCount": 367,
+        "testedSectors": 4,
+        "folds": [
+          {
+            "sector": 0,
+            "testCount": 89,
+            "trainCount": 278,
+            "status": "unstable",
+            "medianThermalPx": 7.411586531019575,
+            "within6px": 32
+          },
+          {
+            "sector": 1,
+            "testCount": 83,
+            "trainCount": 284,
+            "status": "passed",
+            "medianThermalPx": 3.2427926663438162,
+            "within6px": 69
+          },
+          {
+            "sector": 2,
+            "testCount": 92,
+            "trainCount": 275,
+            "status": "unstable",
+            "medianThermalPx": 5.188361230538089,
+            "within6px": 50
+          },
+          {
+            "sector": 3,
+            "testCount": 103,
+            "trainCount": 264,
+            "status": "passed",
+            "medianThermalPx": 1.6469217792988058,
+            "within6px": 97
+          }
+        ],
+        "method": "leave_one_rgb_sector_out",
+        "rgbSplitNormalized": [
+          0.60078125,
+          0.7353515625
+        ],
+        "fieldGroundTruth": false
+      },
+      "overlayHttpStatus": 409,
+      "rgbCandidates": 0,
+      "thermalCandidates": 0,
+      "spatialMatches": 0,
+      "sensitivityRadiusThermalPx": null,
+      "inputHashes": {
+        "THERMAL": "b273af42256c81200d6c893a72873822b69210c2292f8c7a3722ae8e575f3c44",
+        "RGB": "a13530744a2330e2629ed28611d56487e8a0b2ee3c7679bf6ae230248a3514f1"
+      }
+    },
+    {
+      "rgb": "002102",
+      "thermal": "002102",
+      "registrationState": "accepted",
+      "method": "loftr_outdoor_cpu",
+      "reasons": [],
+      "rmseThermalPx": 1.8454311122407079,
+      "holdout": {
+        "status": "passed",
+        "testedCount": 1968,
+        "totalCount": 1968,
+        "testedSectors": 4,
+        "folds": [
+          {
+            "sector": 0,
+            "testCount": 465,
+            "trainCount": 1503,
+            "status": "passed",
+            "medianThermalPx": 4.804369461038115,
+            "within6px": 278
+          },
+          {
+            "sector": 1,
+            "testCount": 483,
+            "trainCount": 1485,
+            "status": "passed",
+            "medianThermalPx": 3.640087126193652,
+            "within6px": 330
+          },
+          {
+            "sector": 2,
+            "testCount": 512,
+            "trainCount": 1456,
+            "status": "passed",
+            "medianThermalPx": 4.704189314629585,
+            "within6px": 290
+          },
+          {
+            "sector": 3,
+            "testCount": 508,
+            "trainCount": 1460,
+            "status": "passed",
+            "medianThermalPx": 2.3620039866081726,
+            "within6px": 444
+          }
+        ],
+        "method": "leave_one_rgb_sector_out",
+        "rgbSplitNormalized": [
+          0.61328125,
+          0.3134765625
+        ],
+        "fieldGroundTruth": false
+      },
+      "overlayHttpStatus": 200,
+      "rgbCandidates": 0,
+      "thermalCandidates": 5,
+      "spatialMatches": 0,
+      "sensitivityRadiusThermalPx": 4.804369461038115,
+      "inputHashes": {
+        "THERMAL": "69ba5575ba257220d94c5351dea142db614da4d8c00709bb0052708c8702a6e7",
+        "RGB": "592ec2a730c3bffe49b25c7ba039d405bb63c911ba8e0f8672f90f38f37a05f3"
+      }
+    },
+    {
+      "rgb": "002102",
+      "thermal": "000554",
+      "registrationState": "rejected",
+      "method": "loftr_outdoor_cpu",
+      "reasons": [
+        "INSUFFICIENT_GEOMETRY_SUPPORT"
+      ],
+      "rmseThermalPx": null,
+      "holdout": null,
+      "overlayHttpStatus": 409,
+      "rgbCandidates": 0,
+      "thermalCandidates": 3,
+      "spatialMatches": 0,
+      "sensitivityRadiusThermalPx": null,
+      "inputHashes": {
+        "THERMAL": "dadd4afb319bb30c403bab57dc271417eb83db2ce73e69dde8a3a1fd529ca4f3",
+        "RGB": "592ec2a730c3bffe49b25c7ba039d405bb63c911ba8e0f8672f90f38f37a05f3"
+      }
+    },
+    {
+      "rgb": "000075",
+      "thermal": "001793",
+      "registrationState": "rejected",
+      "method": "loftr_outdoor_cpu",
+      "reasons": [
+        "INSUFFICIENT_GEOMETRY_SUPPORT"
+      ],
+      "rmseThermalPx": null,
+      "holdout": null,
+      "overlayHttpStatus": 409,
+      "rgbCandidates": 0,
+      "thermalCandidates": 1,
+      "spatialMatches": 0,
+      "sensitivityRadiusThermalPx": null,
+      "inputHashes": {
+        "THERMAL": "45d4fb65f91743aba72ef35083b78ef268339b9d7aa7d1d78644cc4bc8cd7c47",
+        "RGB": "cac9a6f7ca114e9c7ba514e529526486823f3c036c562c8a81025ab690c1516f"
+      }
+    },
+    {
+      "rgb": "000075",
+      "thermal": "000076",
+      "registrationState": "rejected",
+      "method": "loftr_outdoor_cpu",
+      "reasons": [
+        "INSUFFICIENT_GEOMETRY_SUPPORT"
+      ],
+      "rmseThermalPx": null,
+      "holdout": null,
+      "overlayHttpStatus": 409,
+      "rgbCandidates": 0,
+      "thermalCandidates": 0,
+      "spatialMatches": 0,
+      "sensitivityRadiusThermalPx": null,
+      "inputHashes": {
+        "THERMAL": "0a8bf0116bdb6e6362d85cd0b14701b062b6cb3e6c00f72655b53c2087f405d8",
+        "RGB": "cac9a6f7ca114e9c7ba514e529526486823f3c036c562c8a81025ab690c1516f"
+      }
+    }
+  ],
+  "models": {
+    "RGB": {
+      "modelId": "defect_yolo11n_v1",
+      "weightsSha256": "afc9780ed689126dc614331d6040a3701c47bddc511b4b9d852241c2ed6e0bcd",
+      "modelCardSha256": "155408cf5ac5cb239ad61903c46bc19c880793dbdc07c2cf1e9e1476ec505456"
+    },
+    "THERMAL": {
+      "modelId": "sentinel_thermal_yolo11n_precision_v2",
+      "weightsSha256": "d7f7ecff0192fd9cbfb360926eecf8db38cfbb5e3359dc01d61bc3fbc2050ae2",
+      "modelCardSha256": "8e9412e4b271e3e789d0781dd74b8ff06b6deb9e43f5487c2f8329b9eeafb457"
+    }
+  },
+  "checks": {
+    "backendUnittest": 276,
+    "frontendNode": 24,
+    "frontendBrowser": 11,
+    "typecheck": true,
+    "productionBuild": true
+  }
+}

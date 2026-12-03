@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "modelId": "loftr_outdoor_kornia_0.7.3",
+  "filename": "loftr_outdoor.ckpt",
+  "sizeBytes": 46341978,
+  "sha256": "21f5bec5968178e8bc8b7633441836fe5de4f47d861dd2cd7dc38e271b0479ec",
+  "retrievedAt": "2026-11-08",
+  "downloadUrl": "https://cmp.felk.cvut.cz/~mishkdmy/models/loftr_outdoor.ckpt",
+  "downloadUrlProvenance": "https://github.com/kornia/kornia/blob/v0.7.3/kornia/feature/loftr/loftr.py",
+  "weightsModelCard": "https://huggingface.co/kornia/loftr/blob/main/README.md",
+  "weightsModelCardLicense": "MIT",
+  "originalProjectLicense": "Apache-2.0",
+  "originalProjectLicenseUrl": "https://github.com/zju3dv/LoFTR/blob/master/LICENSE",
+  "implementationLicense": "Apache-2.0",
+  "implementationLicenseUrl": "https://github.com/kornia/kornia/blob/v0.7.3/LICENSE",
+  "licenseClarification": "https://github.com/kornia/kornia/discussions/2646",
+  "hashProvenance": "SHA256 calculated from the artifact fetched from the official Kornia source URL; not an independently published checksum.",
+  "trainingDomain": "MegaDepth RGB outdoor imagery; not PV/thermal-trained",
+  "runtime": {
+    "device": "cpu",
+    "automaticDownloads": false,
+    "torchTested": "2.7.1",
+    "kornia": "0.7.3",
+    "kornia-rs": "0.1.9",
+    "pythonTested": "3.9.6",
+    "opencvTested": "4.11.0",
+    "maximumSide": 640,
+    "scoreThreshold": 0.5,
+    "scoreIsProbability": false
+  },
+  "evidence": {
+    "publishedPairsTested": [
+      "000075",
+      "000076",
+      "000077",
+      "000554",
+      "000688",
+      "001793",
+      "001967",
+      "002102"
+    ],
+    "unchangedGatePassed": [
+      "000075",
+      "000076",
+      "000077",
+      "000554",
+      "000688",
+      "001967",
+      "002102"
+    ],
+    "unchangedGateRejected": [
+      "001793"
+    ],
+    "farIdNegativesRejected": 6,
+    "adjacentCrossedIdCasesRejected": 6,
+    "otherControlsRejected": [
+      "noise",
+      "blank",
+      "mirrored",
+      "disjoint_regions"
+    ],
+    "boundary": "Small convenience sample; no publisher ground-truth homography. Automatic fitting residuals are not independent accuracy. Adjacent frames may share physical overlap.",
+    "rawGrayscaleProbe": {
+      "publishedPairsTested": [
+        "000075",
+        "000076",
+        "000077",
+        "000554",
+        "000688",
+        "001793",
+        "001967",
+        "002102"
+      ],
+      "unchangedGatePassed": [
+        "000075",
+        "000076",
+        "000077",
+        "000688",
+        "001793",
+        "001967",
+        "002102"
+      ],
+      "unchangedGateRejected": [
+        "000554"
+      ],
+      "farIdNegativesRejected": 6,
+      "adjacentCrossedIdCasesRejected": 6,
+      "otherControlsRejected": [
+        "noise",
+        "blank",
+        "mirrored",
+        "disjoint_regions"
+      ],
+      "boundary": "Small convenience sample; no publisher ground-truth homography. Automatic fitting residuals are not independent accuracy. Adjacent frames may share physical overlap."
+    },
+    "inputContract": "Percentile-normalized uint8 grayscale from image_registration._read_png",
+    "canonicalFitRmseThermalPx": {
+      "000075": 1.8737820991503602,
+      "000076": 1.9154847533889883,
+      "000077": 1.8412596124084868,
+      "000554": 1.8637720978745904,
+      "000688": 1.890455465023834,
+      "001793": null,
+      "001967": 1.8359512411042647,
+      "002102": 1.8454311122407079
+    },
+    "visualHoldoutRmseThermalPx": {
+      "000075": 2.074269428562322,
+      "000076": 2.0779238205865753,
+      "000077": 2.321284759504012
+    },
+    "visualHoldoutBoundary": "Approximate agent visual panel-boundary picks, never passed to matcher or estimator; not publisher ground truth. Narrow strip only, approximately 2-4px pick uncertainty; cannot certify whole-image accuracy."
+  },
+  "interface": {
+    "identity": "learned_identity() -> JSON dict | None; no model import/load/network; never raises",
+    "matches": "learned_matches(gray0_uint8_2d, gray1_uint8_2d) -> (rgb_float64_Nx2, thermal_float64_Nx2, metrics)",
+    "coordinateConvention": "image_edges_x_over_width_y_over_height",
+    "failureException": "LearnedRegistrationUnavailable(reason); public .reason contains stable non-secret code",
+    "implementationVersion": "loftr-cpu-1.1.0",
+    "integrity": "full weight SHA256 and manifest digest before AND after every inference, including cached-model calls",
+    "maximumReturnedCorrespondences": 6400,
+    "threadPolicy": "serialized inference; process-wide Torch thread count unchanged"
+  }
+}

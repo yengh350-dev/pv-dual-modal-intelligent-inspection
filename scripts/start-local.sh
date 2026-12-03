@@ -8,11 +8,16 @@ if [[ ! -x "$ROOT/.venv/bin/uvicorn" ]]; then
   "$ROOT/.venv/bin/pip" install -r "$ROOT/backend/requirements.txt"
 fi
 
+if ! "$ROOT/.venv/bin/python" -c "from shapely import STRtree; from shapely.geometry import Polygon" >/dev/null 2>&1; then
+  echo "正在安装场站几何校核依赖..."
+  "$ROOT/.venv/bin/python" -m pip install -r "$ROOT/backend/requirements.txt"
+fi
+
 if [[ ! -d "$ROOT/frontend/node_modules" ]]; then
   (cd "$ROOT/frontend" && npm install)
 fi
 
-(cd "$ROOT/backend" && PYTHONPYCACHEPREFIX=/tmp/sentinel-pycache "$ROOT/.venv/bin/uvicorn" app.main:app --reload --port 8000) &
+(cd "$ROOT/backend" && PYTHONPYCACHEPREFIX=/tmp/sentinel-pycache "$ROOT/.venv/bin/python" -m uvicorn app.main:app --reload --port 8000) &
 API_PID=$!
 
 cleanup() {

@@ -6,13 +6,15 @@ import { searchWorkspace } from '../lib/workspace';
 import { getApiErrorMessage } from '../lib/api';
 
 const commands = [
-  { id: 'home', title: '打开运维工作台', detail: '证据复核 / 工单 / 验收', path: '/dashboard', icon: ClipboardCheck },
+  { id: 'home', title: '打开运维中心', detail: '待办复核 / 工单管理 / 验收', path: '/dashboard', icon: ClipboardCheck },
   { id: 'mission', title: '创建巡检任务', detail: '登记范围与飞行设备', path: '/missions?create=1', icon: Plane },
   { id: 'video', title: '打开视频巡检指挥台', detail: '无人机视频 / 录像 / 冻结帧', path: '/command-center', icon: Plane },
-  { id: 'evidence', title: '复核双模态证据', detail: 'RGB / Thermal / 检测结果', path: '/evidence', icon: ImageIcon },
-  { id: 'order', title: '新建运维工单', detail: '派单 / 维修 / 验收', path: '/work-orders?create=1', icon: ClipboardCheck },
-  { id: 'data', title: '导入巡检数据', detail: '图片 / 任务包 / 校验', path: '/data?upload=1', icon: Database },
-  { id: 'model', title: '查看模型与精度', detail: '算法 / 权重 / 指标', path: '/models', icon: BrainCircuit },
+  { id: 'evidence', title: '复核双模态证据', detail: '场站概览 / RGB-T 比对 / 人工复核', path: '/overview?evidence=1', icon: ImageIcon },
+  { id: 'anomalies', title: '打开异常复核', detail: '场站概览 / 异常筛选 / 复核与复飞', path: '/overview?review=1', icon: Activity },
+  { id: 'order', title: '新建运维工单', detail: '派单 / 维修 / 验收', path: '/dashboard?queue=orders&create=1#work-orders', icon: ClipboardCheck },
+  { id: 'data', title: '导入巡检原图', detail: '原图 / 配对元数据 / 分析任务', path: '/analysis?submit=1', icon: Database },
+  { id: 'model', title: '查看模型与精度', detail: '数据与模型 / 权重 / 测试指标', path: '/data?view=models', icon: BrainCircuit },
+  { id: 'reports', title: '生成运维报告', detail: '资产与报告 / 工作区草稿 / 本机归档', path: '/assets?view=reports', icon: ClipboardCheck },
 ];
 
 export default function CommandPalette({ open, onClose, onNavigate }: { open: boolean; onClose: () => void; onNavigate: (path: string) => void }) {

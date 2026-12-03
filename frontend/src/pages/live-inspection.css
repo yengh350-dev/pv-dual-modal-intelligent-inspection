@@ -1,4 +1,7 @@
 .live-inspection { color:var(--ink); }
+.live-air3-connect { padding-bottom:24px; margin-bottom:24px; border-bottom:1px solid var(--line); }
+.live-air3-connect h2 { font-size:18px; margin:0 0 8px; color:var(--ink); }
+.live-air3-connect p { font-size:14px; line-height:1.7; color:var(--muted); margin:0 0 16px; }
 .live-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:20px; }
 .live-heading h1 { font-size:24px; margin:0 0 6px; }
 .live-heading p { font-size:13px; color:var(--muted); margin:0; }
@@ -58,7 +61,10 @@
 .live-record-list strong { display:block; font-size:13px; overflow-wrap:anywhere; }
 .live-record-list button span:not(.status-chip) { display:block; color:var(--muted); font-size:12px; margin-top:5px; }
 .live-review p { font-size:13px; overflow-wrap:anywhere; }
-.live-review .live-frozen-image { max-width:380px; margin:0 auto; }
+.live-frozen-image .chosen-box rect { stroke:white; stroke-width:3; }
+.live-frozen-image .other-box text { display:none; }
+.live-frozen-image .other-box rect { stroke-dasharray:4 3; }
+.live-review .live-frozen-image { max-width:680px; margin:0 auto; }
 .live-review-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
 .live-inspection:fullscreen { background:var(--canvas); padding:24px; overflow:auto; }
 @media(max-width:1100px) { .live-workspace { grid-template-columns:minmax(0,1fr) 280px; } }
@@ -74,3 +80,9 @@
   .live-record-list,.live-review-grid { grid-template-columns:1fr; }
   .live-monitor-toolbar > span { margin-left:0; }
 }
+.live-review-fields {display:grid;min-width:0;gap:14px;margin:0;padding:0;border:0}
+.live-review-fields > [role=status] {border-inline-start:3px solid var(--blue);padding-inline-start:12px}
+.live-crop {margin-block:12px}
+.live-crop summary,.live-review details summary {cursor:pointer;color:var(--ink);padding-block:8px}
+.live-crop svg {width:100%;height:clamp(160px,32vh,340px);display:block;background:var(--canvas)}
+.live-record-list .status-chip {white-space:normal;text-align:start}

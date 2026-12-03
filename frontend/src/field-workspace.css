@@ -1,0 +1,98 @@
+/* Shared heading for field workflows. */
+.page header.field-heading {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center;
+  justify-content: space-between; gap: 20px; min-height: 84px; padding: 16px 20px;
+  margin: 0 0 18px; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px;
+}
+.page header.field-heading h1 { font-size: clamp(20px,2vw,27px); line-height: 1.24; letter-spacing: -.02em; margin: 0; }
+.page header.field-heading p { color: var(--muted); font-size: 13px; margin: 6px 0 0; line-height: 1.55; }
+.page header.field-heading > div { position: relative; }
+.field-heading button:focus-visible, .field-heading a:focus-visible, .evidence-readout input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.evidence-readout { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; margin:16px 0 12px; padding:12px 16px; background:var(--surface); border-block:1px solid var(--line); color:var(--ink); }
+.evidence-readout > div { display:grid; gap:4px; min-width:78px; }
+.evidence-readout span { color:var(--muted); font-size:12px; }
+.evidence-readout strong { font-size:18px; line-height:1.2; font-variant-numeric:tabular-nums; }
+.evidence-readout label { display:flex; align-items:center; min-height:36px; gap:7px; margin-left:auto; cursor:pointer; font-size:13px; }
+.evidence-readout input { accent-color:var(--blue); }
+.paired-results .paired-channel h4 { padding-bottom:6px; border-bottom:2px solid var(--blue); }
+.paired-results .paired-channel:nth-child(2) h4 { border-color:#c27a27; }
+@media (max-width:700px) {
+  .page header.field-heading { align-items:flex-start; flex-direction:column; gap:12px; padding:14px; }
+  .evidence-readout { gap:12px; padding-inline:10px; }
+  .evidence-readout label { margin-left:0; }
+}
+
+/* Attach decorative scenes to the active view, independently of redirects and deep links. */
+.route-frame:has(> .workbench-page) { --scene-photo: url('/assets/scenes/dawn.webp'); --scene-veil: 62%; }
+.route-frame:has(> .dashboard-page) { --scene-photo: url('/assets/scenes/coast.webp'); }
+.route-frame:has(> .mission-library-page) { --scene-photo: url('/assets/inspection-survey.webp'); }
+.route-frame:has(> .sp-page) { --scene-photo: url('/assets/scenes/terrain.webp'); }
+.route-frame:has(> .live-inspection) { --scene-photo: url('/assets/scenes/dock.webp'); }
+.route-frame:has(> .command-center-page) { --scene-photo: url('/assets/scenes/basemap.webp'); }
+.route-frame:has(> .live-page) { --scene-photo: url('/assets/scenes/airframe.webp'); }
+.route-frame:has(> .analysis-tasks) { --scene-photo: url('/assets/inspection-sensor.webp'); }
+.route-frame:has(> [data-resource-view='register']) { --scene-photo: url('/assets/scenes/array.webp'); }
+.route-frame:has(> [data-resource-view='reports']) { --scene-photo: url('/assets/scenes/handover.webp'); }
+.route-frame:has(> [data-resource-view='datasets']) { --scene-photo: url('/assets/scenes/recorder.webp'); }
+.route-frame:has(> [data-resource-view='models']) { --scene-photo: url('/assets/scenes/optics.webp'); }
+.route-frame:has(> [data-resource-view='integrations']) { --scene-photo: url('/assets/scenes/gateway.webp'); }
+.route-frame:has(> [data-resource-view='ai']) { --scene-photo: url('/assets/scenes/compute.webp'); }
+.route-frame:has(> [data-resource-view='access']) { --scene-photo: url('/assets/inspection-service.webp'); }
+
+/* A background paints below content without changing the stacking or hit testing of dialogs. */
+html[data-theme] .app-main > .route-frame {
+  --scene-base: #f4f7f9;
+  --scene-wash: color-mix(in srgb, var(--scene-base) var(--scene-veil, 78%), transparent);
+  --scene-left: color-mix(in srgb, var(--scene-base) 56%, transparent);
+  --scene-panel: color-mix(in srgb, var(--surface) 76%, transparent);
+  background-color: var(--scene-base);
+  background-image: linear-gradient(90deg, var(--scene-left), transparent 90%),
+    linear-gradient(var(--scene-wash), var(--scene-wash)), var(--scene-photo, none);
+  background-position: center, center, center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+html[data-theme='dark'] .app-main > .route-frame {
+  --scene-base: #171e27;
+  --scene-veil: 88%;
+  --scene-panel: color-mix(in srgb, var(--surface) 85%, transparent);
+}
+.route-frame .page header.field-heading {
+  background-color: color-mix(in srgb, var(--surface) 34%, transparent);
+}
+.route-frame .workbench-page :is(.workspace-scope, .workbench-counters, .workflow-toolbar, .workflow-heading) {
+  background-color: var(--scene-panel);
+  padding-inline: 12px;
+}
+.route-frame .workbench-page .workspace-scope { margin-bottom: 0; }
+.route-frame .workbench-page .workbench-counters { padding-top: 18px; }
+.route-frame .workbench-page .workflow-heading { margin-bottom: 0; padding-block: 12px; }
+.route-frame .workbench-page .workflow-empty {
+  background-image: radial-gradient(ellipse closest-side, var(--scene-base), transparent);
+}
+.route-frame :is(.workspace-table-scroll, .workflow-table-wrap, .analysis-table-scroll,
+  .paired-results, .analysis-submit, .analysis-detail, .overview-anomaly-workspace, .overview-evidence-workspace) {
+  background-color: var(--surface);
+}
+.route-frame :is(.workbench-queue, .workspace-activity, .resource-tabs, .live-context, .analysis-scope) {
+  background-color: var(--scene-panel);
+}
+html[data-theme] .route-frame > .command-center-page {
+  background-image: linear-gradient(var(--scene-wash), var(--scene-wash)), var(--scene-photo);
+  background-size: cover;
+  background-position: center;
+}
+@media (max-width: 700px) {
+  html[data-theme] .app-main > .route-frame {
+    --scene-veil: 85%;
+    background-attachment: scroll;
+    background-size: 100% 100%, 100% 100%, auto max(720px, 100svh);
+    background-position: top, top, top center;
+  }
+  html[data-theme='dark'] .app-main > .route-frame { --scene-veil: 92%; }
+}
+@media print, (forced-colors: active), (prefers-contrast: more) {
+  html[data-theme] .app-main > .route-frame, html[data-theme] .route-frame > .command-center-page, .route-frame .workbench-page .workflow-empty { background-image: none; }
+}

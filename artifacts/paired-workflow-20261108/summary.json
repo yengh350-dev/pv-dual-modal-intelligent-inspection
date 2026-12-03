@@ -1,0 +1,258 @@
+[
+  {
+    "name": "auto-000075",
+    "id": "82f6f04c-10c9-4146-9c2e-84ca0cc0cacd",
+    "state": "succeeded",
+    "registration": "accepted",
+    "method": "loftr_outdoor_cpu",
+    "rmsePx": 1.8737820991503602,
+    "reasons": [],
+    "counts": {
+      "THERMAL": 0,
+      "RGB": 0
+    },
+    "failures": {},
+    "matches": 0,
+    "regions": 0,
+    "elapsedSeconds": 5.87,
+    "processingMs": 4932.07,
+    "overlaySize": [
+      1280,
+      1024
+    ]
+  },
+  {
+    "name": "auto-000076",
+    "id": "d98fa3a8-6a9c-422a-bcdb-733b5d567865",
+    "state": "succeeded",
+    "registration": "accepted",
+    "method": "loftr_outdoor_cpu",
+    "rmsePx": 1.9154847533889883,
+    "reasons": [],
+    "counts": {
+      "THERMAL": 0,
+      "RGB": 0
+    },
+    "failures": {},
+    "matches": 0,
+    "regions": 0,
+    "elapsedSeconds": 3.31,
+    "processingMs": 2780.34,
+    "overlaySize": [
+      1280,
+      1024
+    ]
+  },
+  {
+    "name": "auto-000077",
+    "id": "d0140fe2-8fa6-474f-8839-8338d6685aa4",
+    "state": "succeeded",
+    "registration": "accepted",
+    "method": "loftr_outdoor_cpu",
+    "rmsePx": 1.8412596124084868,
+    "reasons": [],
+    "counts": {
+      "THERMAL": 1,
+      "RGB": 0
+    },
+    "failures": {},
+    "matches": 0,
+    "regions": 1,
+    "elapsedSeconds": 3.33,
+    "processingMs": 2547.65,
+    "overlaySize": [
+      1280,
+      1024
+    ]
+  },
+  {
+    "name": "auto-000688",
+    "id": "8f8fc80a-d663-44fa-b39b-8fe211917782",
+    "state": "succeeded",
+    "registration": "accepted",
+    "method": "loftr_outdoor_cpu",
+    "rmsePx": 1.890455465023834,
+    "reasons": [],
+    "counts": {
+      "THERMAL": 0,
+      "RGB": 0
+    },
+    "failures": {},
+    "matches": 0,
+    "regions": 0,
+    "elapsedSeconds": 2.93,
+    "processingMs": 2284.84,
+    "overlaySize": [
+      1280,
+      1024
+    ]
+  },
+  {
+    "name": "auto-001967",
+    "id": "854e09da-e185-4f95-af48-662465d2512a",
+    "state": "succeeded",
+    "registration": "accepted",
+    "method": "loftr_outdoor_cpu",
+    "rmsePx": 1.8359512411042647,
+    "reasons": [],
+    "counts": {
+      "THERMAL": 0,
+      "RGB": 0
+    },
+    "failures": {},
+    "matches": 0,
+    "regions": 0,
+    "elapsedSeconds": 2.79,
+    "processingMs": 1932.49,
+    "overlaySize": [
+      1280,
+      1024
+    ]
+  },
+  {
+    "name": "auto-000554",
+    "id": "998852e5-3c7b-4ef5-9bf0-39a31e9c42ab",
+    "state": "succeeded",
+    "registration": "accepted",
+    "method": "loftr_outdoor_cpu",
+    "rmsePx": 1.8637720978745904,
+    "reasons": [],
+    "counts": {
+      "THERMAL": 3,
+      "RGB": 0
+    },
+    "failures": {},
+    "matches": 0,
+    "regions": 3,
+    "elapsedSeconds": 2.3,
+    "processingMs": 1796.6,
+    "overlaySize": [
+      1280,
+      1024
+    ]
+  },
+  {
+    "name": "auto-001793",
+    "id": "97071280-ed17-4db5-bd01-178c8e452509",
+    "state": "succeeded",
+    "registration": "rejected",
+    "method": "loftr_outdoor_cpu",
+    "rmsePx": null,
+    "reasons": [
+      "INSUFFICIENT_GEOMETRY_SUPPORT"
+    ],
+    "counts": {
+      "THERMAL": 1,
+      "RGB": 1
+    },
+    "failures": {},
+    "matches": 0,
+    "regions": 2,
+    "elapsedSeconds": 2.25,
+    "processingMs": 1689.17
+  },
+  {
+    "name": "auto-002102",
+    "id": "1d553bd7-57db-4db3-82da-4b17fe509922",
+    "state": "succeeded",
+    "registration": "accepted",
+    "method": "loftr_outdoor_cpu",
+    "rmsePx": 1.8454311122407079,
+    "reasons": [],
+    "counts": {
+      "THERMAL": 5,
+      "RGB": 0
+    },
+    "failures": {},
+    "matches": 0,
+    "regions": 5,
+    "elapsedSeconds": 2.76,
+    "processingMs": 1971.36,
+    "overlaySize": [
+      1280,
+      1024
+    ]
+  },
+  {
+    "name": "wrong-000075-001793",
+    "id": "ab58bae8-3b1c-4e5c-8bc8-dbd627170e8f",
+    "state": "succeeded",
+    "registration": "rejected",
+    "method": "loftr_outdoor_cpu",
+    "rmsePx": null,
+    "reasons": [
+      "INSUFFICIENT_GEOMETRY_SUPPORT"
+    ],
+    "counts": {
+      "THERMAL": 1,
+      "RGB": 0
+    },
+    "failures": {},
+    "matches": 0,
+    "regions": 1,
+    "elapsedSeconds": 2.24,
+    "processingMs": 1608.48
+  },
+  {
+    "name": "wrong-002102-000554",
+    "id": "7b1d4221-5e32-4427-8b7a-44698abdccf4",
+    "state": "succeeded",
+    "registration": "rejected",
+    "method": "loftr_outdoor_cpu",
+    "rmsePx": null,
+    "reasons": [
+      "INSUFFICIENT_GEOMETRY_SUPPORT"
+    ],
+    "counts": {
+      "THERMAL": 3,
+      "RGB": 0
+    },
+    "failures": {},
+    "matches": 0,
+    "regions": 3,
+    "elapsedSeconds": 2.27,
+    "processingMs": 1505.34
+  },
+  {
+    "name": "wrong-000075-000076",
+    "id": "0c1b2e8c-0148-415d-b712-8c5bfbc2899b",
+    "state": "succeeded",
+    "registration": "rejected",
+    "method": "loftr_outdoor_cpu",
+    "rmsePx": null,
+    "reasons": [
+      "INSUFFICIENT_GEOMETRY_SUPPORT"
+    ],
+    "counts": {
+      "THERMAL": 0,
+      "RGB": 0
+    },
+    "failures": {},
+    "matches": 0,
+    "regions": 0,
+    "elapsedSeconds": 2.76,
+    "processingMs": 1614.71
+  },
+  {
+    "name": "manual-000075",
+    "id": "9e0e6e42-d2b1-4c96-8db2-009720be4415",
+    "state": "succeeded",
+    "registration": "accepted",
+    "method": "control_points",
+    "rmsePx": 0.6432879706527025,
+    "reasons": [],
+    "counts": {
+      "THERMAL": 0,
+      "RGB": 0
+    },
+    "failures": {},
+    "matches": 0,
+    "regions": 0,
+    "elapsedSeconds": 1.19,
+    "processingMs": 271.36,
+    "overlaySize": [
+      1280,
+      1024
+    ]
+  }
+]

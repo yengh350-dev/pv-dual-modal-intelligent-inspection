@@ -7,6 +7,7 @@ import './styles.css';
 import './product-polish.css';
 import './workspace-refinement.css';
 import './workflow.css';
+import './field-workspace.css';
 
 const savedTheme = window.localStorage.getItem('sentinel_color_theme');
 document.documentElement.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';

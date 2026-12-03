@@ -11,7 +11,7 @@ OPENAI_API_KEY=
 OPENAI_MODEL=gpt-5.6-terra
 
 DEEPSEEK_API_KEY=replace-me
-DEEPSEEK_MODEL=deepseek-v4-flash
+DEEPSEEK_MODEL=deepseek-flash
 
 DOUBAO_API_KEY=
 DOUBAO_MODEL=doubao-seed-2-1-pro-260628

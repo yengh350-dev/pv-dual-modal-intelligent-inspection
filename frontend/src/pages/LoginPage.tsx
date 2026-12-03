@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CheckCircle2, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck, ImageIcon, ClipboardCheck, MapPinned } from 'lucide-react';
+import PlatformFilm from '../components/PlatformFilm';
 import { Button, Drawer, Field } from '../components/ui';
 import { getApiErrorMessage, isApiUnavailable, login } from '../lib/api';
 
@@ -52,12 +53,13 @@ export default function LoginPage({ onSuccess }: { onSuccess: () => void }) {
   return (
     <main className="login-page">
       <section className="login-visual">
-        <img src="/assets/field-map.png" alt="概念演示：俯视光伏场航拍影像" />
+        <img src="/assets/inspection-cover.webp" alt="无人机飞越光伏方阵的巡检场景示意" />
         <div className="login-shade" />
         <div className="login-brand"><span className="brand-symbol large" aria-hidden="true"><img src="/assets/sentinel-rgbt-mark.svg" alt="" /></span><div><strong>Sentinel <b>RGBT</b></strong><small>光伏双模态智能巡检平台</small></div></div>
         <div className="login-story">
           <h1>光伏巡检工作台</h1>
           <p>任务执行、证据复核与运维处置。</p>
+          <PlatformFilm/>
           <div className="login-proof"><span><MapPinned />任务与航线</span><span><ImageIcon />证据复核</span><span><ClipboardCheck />运维闭环</span></div>
         </div>
         <small className="concept-label">概念演示影像 · 非真实场站数据</small>
@@ -73,6 +75,7 @@ export default function LoginPage({ onSuccess }: { onSuccess: () => void }) {
             <Button type="submit" variant="primary" loading={loading} disabled={demoLoading}>登录工作空间</Button>
             <Button type="button" variant="secondary" loading={demoLoading} disabled={loading} onClick={enterDemo}>进入演示环境</Button>
           </form>
+          <div className="film-mobile"><PlatformFilm/></div>
           <div className="demo-credentials"><strong>演示账号</strong><span>admin@sentinel-rgbt.com</span><span>Sentinel123!</span></div>
           <p className="security-note"><ShieldCheck />演示环境使用样例任务，不连接真实无人机。</p>
         </div>

@@ -1,15 +1,23 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Area, AreaChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { Activity, ArrowRight, BatteryCharging, CheckCircle2, CircleAlert, ClipboardCheck, CloudSun, Crosshair, FileDown, Focus, Gauge, GripVertical, Layers3, MapPin, Maximize2, Navigation, Pencil, Plane, Radio, RefreshCw, Route, Ruler, ScanSearch, Signal, Thermometer, Upload } from 'lucide-react';
+import { Activity, ArrowRight, BatteryCharging, CheckCircle2, ChevronUp, CircleAlert, ClipboardCheck, CloudSun, Crosshair, FileDown, Focus, Gauge, GripVertical, Layers3, MapPin, Maximize2, Navigation, Pencil, Plane, Radio, RefreshCw, Route, Ruler, ScanSearch, Signal, Thermometer, Upload } from 'lucide-react';
+import './station-energy.css';
+import PlatformFilm from '../components/PlatformFilm';
 import SpotlightCard from '../components/react-bits/SpotlightCard';
 import { AnimatedFlightPath } from '../components/AnimatedFlightPath';
 import { anomalies, anomalyMapPoints, environmentSnapshot, healthTrend, missionOperationalSummary, missionProfiles, temperatureTrend, workOrders, type Anomaly } from '../lib/data';
 import { Button, Drawer, IconButton, Panel, Status } from '../components/ui';
 import { downloadCsv, downloadJson, notify } from '../lib/actions';
 import { evaluateFlightQuality, flightQualityByMission } from '../lib/flightQuality';
+import { getAnomalies, type ServerAnomaly } from '../lib/api';
+import { findEvidenceForEvent } from '../lib/evidenceAssets';
+
+const EvidencePage = lazy(() => import('./EvidencePage'));
+const AnomaliesPage = lazy(() => import('./AnomaliesPage'));
 
 function Metric({ label, value, unit, change, tone, icon: Icon }: { label: string; value: string; unit?: string; change: string; tone: string; icon: typeof Activity }) {
   return <SpotlightCard className={`metric-card ${tone}`} spotlightColor="rgba(44, 182, 160, 0.11)"><div><span>{label}</span><Icon /></div><strong>{value}<small>{unit}</small></strong><p>{change}</p></SpotlightCard>;
@@ -29,14 +37,27 @@ const getTelemetryCards = (mission: MissionProfile): TelemetryCard[] => [
 
 export default function DashboardPage({ activeSite, onSiteChange }: { activeSite: string; onSiteChange: (site: string) => void }) {
   const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const requestedEvent = params.get('reviewEvent') ?? params.get('event');
+  const requestedMission = params.get('mission');
+  const evidenceOpen = params.get('evidence') === '1';
+  const reviewOpen = params.get('review') === '1';
+  const [reviewLoaded, setReviewLoaded] = useState(reviewOpen);
+  const reviewRef = useRef<HTMLElement>(null);
+  const reviewButtonRef = useRef<HTMLButtonElement>(null);
+  const eventQuery = useQuery({ queryKey: ['workflow-anomalies'], queryFn: getAnomalies });
+  const [evidenceLoaded, setEvidenceLoaded] = useState(evidenceOpen);
+  const evidenceRef = useRef<HTMLElement>(null);
+  const evidenceButtonRef = useRef<HTMLButtonElement>(null);
+  const appliedMissionRef = useRef<string | null>(null);
   const reduceMotion = useReducedMotion();
   const mapRef = useRef<HTMLDivElement>(null);
   const mapToolDragRef = useRef<{ pointerId: number; offsetX: number; offsetY: number } | null>(null);
   const [missionIndex, setMissionIndex] = useState(() => {
-    const activeIndex = missionProfiles.findIndex((item) => item.site === activeSite);
+    const activeIndex = missionProfiles.findIndex((item) => requestedMission ? item.id === requestedMission : item.site === activeSite);
     return activeIndex < 0 ? 0 : activeIndex;
   });
-  const [selected, setSelected] = useState(() => anomalies.find((item) => item.status === '待复核') ?? anomalies[0]);
+  const [selected, setSelected] = useState(() => anomalies.find((item) => item.id === requestedEvent) ?? anomalies.find((item) => item.status === '待复核') ?? anomalies[0]);
   const [mapLayer, setMapLayer] = useState<'rgb' | 'thermal'>('rgb');
   const [mapTool, setMapTool] = useState<'route' | 'measure' | 'annotate'>('route');
   const [routeVisible, setRouteVisible] = useState(true);
@@ -57,12 +78,19 @@ export default function DashboardPage({ activeSite, onSiteChange }: { activeSite
   const siteOptions = Array.from(new Set(missionProfiles.map((item) => item.site)));
   const siteMissions = missionProfiles.map((item, index) => ({ item, index })).filter(({ item }) => item.site === mission.site);
   const TelemetryIcon = telemetry?.icon ?? Plane;
-  const priorityItems = anomalies.filter((item) => priority === 'all' || (priority === 'high' ? ['critical', 'high'].includes(item.severity) : item.status === '待复核'));
+  const taskEvents = eventQuery.data?.filter(item => item.missionId === mission.id) ?? [];
+  const pendingCount = taskEvents.filter(item => item.status === '待复核').length;
+  const highCount = taskEvents.filter(item => ['critical', 'high'].includes(item.severity) && item.status !== '已排除').length;
+  const eventCount = eventQuery.isPending || eventQuery.isError ? '--' : taskEvents.length;
+  const severityRank: Record<string, number> = { critical: 0, high: 1, medium: 2, low: 3 };
+  const priorityItems = taskEvents.filter((item) => priority === 'all' || (priority === 'high' ? ['critical', 'high'].includes(item.severity) && item.status !== '已排除' : item.status === '待复核'))
+    .sort((a, b) => (severityRank[a.severity] ?? 4) - (severityRank[b.severity] ?? 4) || b.confidence - a.confidence || a.id.localeCompare(b.id));
   const selectedMapPoint = anomalyMapPoints.find((point) => point.eventId === selected.id) ?? anomalyMapPoints[0];
 
   useEffect(() => setTelemetry(null), [missionIndex]);
 
   useEffect(() => {
+    if (evidenceOpen) return;
     const frame = window.requestAnimationFrame(() => {
       window.dispatchEvent(new CustomEvent('sentinel:copilot-context', { detail: {
         module: '作业总览',
@@ -82,21 +110,108 @@ export default function DashboardPage({ activeSite, onSiteChange }: { activeSite
       } }));
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [mission, qualityGate.state, qualityReasonKey, selected, selectedMapPoint.estimatedLossKw]);
+  }, [evidenceOpen, mission, qualityGate.state, qualityReasonKey, selected, selectedMapPoint.estimatedLossKw]);
 
   useEffect(() => {
+    const requested = missionProfiles.findIndex(item => item.id === requestedMission);
+    if (requested >= 0 && appliedMissionRef.current !== requestedMission) {
+      appliedMissionRef.current = requestedMission;
+      setMissionIndex(requested);
+      if (missionProfiles[requested].site !== activeSite) onSiteChange(missionProfiles[requested].site);
+      return;
+    }
     if (missionProfiles[missionIndex]?.site === activeSite) return;
     const next = missionProfiles.findIndex((item) => item.site === activeSite);
     if (next >= 0) setMissionIndex(next);
-  }, [activeSite, missionIndex]);
+  }, [activeSite, missionIndex, requestedMission]);
+
+  useEffect(() => {
+    const event = anomalies.find(item => item.id === requestedEvent);
+    if (event) setSelected(event);
+  }, [requestedEvent]);
+
+  useEffect(() => {
+    if (!evidenceOpen) return;
+    setEvidenceLoaded(true);
+    const frame = window.requestAnimationFrame(() => {
+      evidenceRef.current?.focus({ preventScroll: true });
+      evidenceRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [evidenceOpen]);
+
+  useEffect(() => {
+    if (!reviewOpen) return;
+    setReviewLoaded(true);
+    const frame = window.requestAnimationFrame(() => {
+      reviewRef.current?.focus({ preventScroll: true });
+      reviewRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [reviewOpen]);
+
+  const openReview = (filter: 'pending' | 'high' | 'all' = 'all', event?: ServerAnomaly) => {
+    const next = new URLSearchParams(params);
+    next.set('review', '1');
+    next.set('reviewMission', mission.id);
+    ['q', 'status', 'severity', 'risk', 'reviewEvent'].forEach(key => next.delete(key));
+    if (filter === 'pending') next.set('status', '待复核');
+    if (filter === 'high') next.set('risk', 'high');
+    if (event) next.set('reviewEvent', event.id);
+    setPriority(filter);
+    setParams(next, { replace: true });
+  };
+
+  const closeReview = () => {
+    const next = new URLSearchParams(params);
+    next.delete('review'); next.delete('reviewEvent');
+    setParams(next, { replace: true });
+    reviewButtonRef.current?.focus({ preventScroll: true });
+    reviewButtonRef.current?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  };
+
+  const selectReviewEvent = (event: ServerAnomaly) => {
+    const known = anomalies.find(item => item.id === event.id);
+    if (known) setSelected(known);
+  };
+
+  const openReviewEvidence = (event: ServerAnomaly) => {
+    if (!findEvidenceForEvent(event.id)) return;
+    const known = anomalies.find(item => item.id === event.id);
+    if (!known) return;
+    const next = new URLSearchParams(params);
+    next.set('evidence', '1'); next.set('mission', event.missionId); next.set('event', event.id);
+    next.delete('reviewEvent');
+    setSelected(known);
+    setParams(next, { replace: true });
+    window.requestAnimationFrame(() => evidenceRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  };
+
+  const openEvidence = (item = selected) => {
+    const next = new URLSearchParams(params);
+    next.set('evidence', '1'); next.set('mission', mission.id); next.set('event', item.id); next.delete('reviewEvent');
+    setSelected(item);
+    setParams(next, { replace: true });
+  };
+
+  const closeEvidence = () => {
+    const next = new URLSearchParams(params); next.delete('evidence');
+    setParams(next, { replace: true });
+    evidenceButtonRef.current?.focus({ preventScroll: true });
+    evidenceButtonRef.current?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  };
 
   const selectMapEvent = (index: number) => {
-    setSelected(anomalies[index]);
+    selectAnomaly(anomalies[index]);
     notify('已定位异常事件', `${anomalies[index].id} · ${anomalies[index].array} 方阵`);
   };
 
   const selectAnomaly = (item: Anomaly, announce = false) => {
     setSelected(item);
+    if (evidenceOpen) {
+      const next = new URLSearchParams(params); next.set('event', item.id);
+      setParams(next, { replace: true });
+    }
     if (announce) notify('地图与证据已联动', `${item.id} · ${item.array} / ${item.module}`);
   };
 
@@ -144,6 +259,7 @@ export default function DashboardPage({ activeSite, onSiteChange }: { activeSite
   };
 
   return <div className="page dashboard-page">
+    <nav className="energy-tabs" aria-label="场站视图"><span aria-current="page">巡检态势</span><Link to={'/overview?' + new URLSearchParams({view:'energy',site:mission.site})}>发电诊断</Link><Link to={'/overview?' + new URLSearchParams({view:'scenarios',site:mission.site})}>场站业务</Link><PlatformFilm/><small>航迹与环境为演示场景</small></nav>
     <section className="mission-context" aria-label="当前任务上下文">
       <label><span>电站</span><select value={mission.site} onChange={(event) => { const nextSite = event.target.value; const next = missionProfiles.findIndex((item) => item.site === nextSite); if (next >= 0) setMissionIndex(next); onSiteChange(nextSite); }}>{siteOptions.map((site) => <option key={site}>{site}</option>)}</select></label>
       <label><span>当前任务</span><select value={missionIndex} onChange={(event) => { const next = Number(event.target.value); setMissionIndex(next); notify('当前任务已切换', `${missionProfiles[next].id} · ${missionProfiles[next].sceneLabel}`); }}>{siteMissions.map(({ item, index }) => <option key={item.id} value={index}>{item.id} · {item.area}</option>)}</select></label>
@@ -171,10 +287,39 @@ export default function DashboardPage({ activeSite, onSiteChange }: { activeSite
         </div>
       </Panel>
 
-      <Panel className="priority-panel" title="异常优先级" description="按证据强度与资产影响排序" action={<button className="text-action" onClick={() => navigate('/anomalies')}>全部 {operational.totalAnomalies} <ArrowRight /></button>}><div className="priority-tabs"><button className={priority === 'pending' ? 'active' : ''} onClick={() => setPriority('pending')}>待复核 {operational.pendingAnomalies}</button><button className={priority === 'high' ? 'active' : ''} onClick={() => setPriority('high')}>高风险 {operational.highRiskAnomalies}</button><button className={priority === 'all' ? 'active' : ''} onClick={() => setPriority('all')}>全部 {operational.totalAnomalies}</button></div><div className="anomaly-list">{priorityItems.slice(0, 4).map((item) => <button key={item.id} className={selected.id === item.id ? 'anomaly-row active' : 'anomaly-row'} onClick={() => selectAnomaly(item, true)}><span className={`severity-bar ${item.severity}`} /><div className="paired-thumbs"><figure><img src="/assets/evidence-rgb.png" alt="RGB 缩略图"/><figcaption>RGB</figcaption></figure><figure><img src="/assets/evidence-thermal.png" alt="热成像缩略图"/><figcaption>Thermal</figcaption></figure></div><div><span><Status tone={item.severity === 'critical' ? 'danger' : item.severity === 'high' ? 'warn' : 'info'}>{item.severity === 'critical' ? '严重' : item.severity === 'high' ? '高' : '中'}</Status><strong>#{item.id.slice(-3)} · {item.type}</strong></span><p>{item.array} · 组件 {item.module}</p><small>ΔT +{item.deltaT}°C · 置信度 {item.confidence}</small><time>{item.time}</time></div><ArrowRight /></button>)}</div><div className="selected-summary"><header><span><Crosshair /></span><div><strong>{selected.id}</strong><small>地图、证据与处置已同步 · {selected.time}</small></div></header><dl><div><dt>配准质量</dt><dd>{Math.round(selected.alignment * 100)}%</dd></div><div><dt>估算影响</dt><dd>{selectedMapPoint.estimatedLossKw.toFixed(1)} kW</dd></div><div><dt>建议动作</dt><dd>24 小时内复核</dd></div></dl><Button variant="primary" onClick={() => navigate(`/evidence?mission=${mission.id}&event=${selected.id}`)}>打开双模态证据</Button></div></Panel>
+      <Panel className="priority-panel" title="异常优先级" description="当前任务 · 按风险等级与模型分数排序" action={<button ref={reviewButtonRef} className="text-action" type="button" aria-expanded={reviewOpen} aria-controls="overview-anomalies" onClick={() => reviewOpen ? closeReview() : openReview('all')}>{reviewOpen ? '收起复核' : `全部 ${eventCount}`} {reviewOpen ? <ChevronUp /> : <ArrowRight />}</button>}>
+        <div className="priority-tabs">
+          <button className={priority === 'pending' ? 'active' : ''} onClick={() => reviewOpen ? openReview('pending') : setPriority('pending')}>待复核 {typeof eventCount === 'number' ? pendingCount : '--'}</button>
+          <button className={priority === 'high' ? 'active' : ''} onClick={() => reviewOpen ? openReview('high') : setPriority('high')}>高风险 {typeof eventCount === 'number' ? highCount : '--'}</button>
+          <button className={priority === 'all' ? 'active' : ''} onClick={() => openReview('all')}>全部 {eventCount}</button>
+        </div>
+        <div className="anomaly-list">
+          {eventQuery.isError ? <div className="priority-empty" role="alert"><p>异常数据暂不可用</p><Button onClick={() => void eventQuery.refetch()}><RefreshCw />重试</Button></div> : eventQuery.isPending ? <p className="priority-empty" role="status">正在读取异常…</p> : !priorityItems.length ? <p className="priority-empty">当前任务没有{priority === 'pending' ? '待复核' : priority === 'high' ? '高风险' : ''}异常</p> : priorityItems.slice(0, 4).map(item => {
+            const evidence = findEvidenceForEvent(item.id);
+            return <button key={item.id} className={selected.id === item.id ? 'anomaly-row active' : 'anomaly-row'} onClick={() => { selectReviewEvent(item); openReview(priority, item); }}>
+              <span className={`severity-bar ${item.severity}`} />
+              {evidence ? <div className="paired-thumbs"><figure><img src={evidence.rgb} alt={`${item.id} RGB 缩略图`} /><figcaption>RGB</figcaption></figure><figure><img src={evidence.thermal} alt={`${item.id} 热像缩略图`} /><figcaption>Thermal</figcaption></figure></div> : <span className="priority-no-evidence"><ScanSearch aria-hidden="true" /><small>待关联影像</small></span>}
+              <div><span><Status tone={item.severity === 'critical' ? 'danger' : item.severity === 'high' ? 'warn' : item.severity === 'medium' ? 'info' : 'neutral'}>{{ critical: '严重', high: '高', medium: '中', low: '低' }[item.severity] ?? item.severity}</Status><strong>{item.type}</strong></span><p>{item.array} · 组件 {item.module}</p><small>ΔT +{item.deltaT}°C · 模型分数 {item.confidence}</small><time>{item.status}</time></div><ArrowRight />
+            </button>;
+          })}
+        </div>
+        <div className="selected-summary"><header><span><Crosshair /></span><div><strong>{selected.id}</strong><small>地图与证据选中事件 · {selected.time}</small></div></header><dl><div><dt>配准质量</dt><dd>{Math.round(selected.alignment * 100)}%</dd></div><div><dt>估算影响</dt><dd>{selectedMapPoint.estimatedLossKw.toFixed(1)} kW</dd></div><div><dt>建议动作</dt><dd>24 小时内复核</dd></div></dl><button ref={evidenceButtonRef} className="button button-primary" type="button" aria-expanded={evidenceOpen} aria-controls="overview-evidence" onClick={() => evidenceOpen ? closeEvidence() : openEvidence()}>{evidenceOpen ? '收起双模态证据' : '打开双模态证据'}</button></div>
+      </Panel>
+      {(reviewOpen || reviewLoaded) ? <section ref={reviewRef} id="overview-anomalies" className="overview-anomaly-workspace" aria-label="异常复核工作区" tabIndex={-1} hidden={!reviewOpen}>
+        <div className="overview-anomaly-close"><IconButton label="收起异常复核" onClick={closeReview}><ChevronUp /></IconButton></div>
+        <Suspense fallback={<div className="route-loading" role="status">正在载入异常复核…</div>}>
+          <AnomaliesPage embedded active={reviewOpen} onSelectEvent={selectReviewEvent} onOpenEvidence={openReviewEvidence} />
+        </Suspense>
+      </section> : null}
+      {(evidenceOpen || evidenceLoaded) ? <section ref={evidenceRef} id="overview-evidence" className="overview-evidence-workspace" aria-label="双模态证据工作区" tabIndex={-1} hidden={!evidenceOpen}>
+        <header className="overview-evidence-heading"><h2>双模态证据</h2><IconButton label="收起证据区" onClick={closeEvidence}><ChevronUp /></IconButton></header>
+        <Suspense fallback={<div className="route-loading" role="status">正在载入双模态证据…</div>}>
+          <EvidencePage embedded active={evidenceOpen} eventId={selected.id} missionId={mission.id} onEventChange={eventId => { const item = anomalies.find(item => item.id === eventId); if (item) selectAnomaly(item); }} />
+        </Suspense>
+      </section> : null}
     </div>
 
-    <div className="metric-grid"><Metric label="健康组件" value={operational.healthyModules.toLocaleString()} change={`本任务已定位 ${operational.componentsLocated.toLocaleString()} 块`} tone="metric-teal" icon={CheckCircle2} /><Metric label="待复核异常" value={String(operational.pendingAnomalies)} change={`总计 ${operational.totalAnomalies} · 高风险 ${operational.highRiskAnomalies}`} tone="metric-coral" icon={Activity} /><Metric label="闭环工单" value={String(operational.closedLoopRatePct)} unit="%" change="按已关闭 / 已确认工单统计" tone="metric-cobalt" icon={ClipboardCheck} /><Metric label="有效覆盖" value={operational.effectiveCoveragePct.toFixed(1)} unit="%" change={operational.effectiveCoveragePct >= 95 ? '达到项目目标值 ≥ 95%' : '低于项目目标值 95%'} tone="metric-amber" icon={ScanSearch} /></div>
+    <div className="metric-grid"><Metric label="健康组件" value={operational.healthyModules.toLocaleString()} change={`本任务已定位 ${operational.componentsLocated.toLocaleString()} 块`} tone="metric-teal" icon={CheckCircle2} /><Metric label="待复核异常" value={typeof eventCount === 'number' ? String(pendingCount) : '--'} change={typeof eventCount === 'number' ? `数据库总计 ${eventCount} · 高风险 ${highCount}` : '异常数据暂不可用'} tone="metric-coral" icon={Activity} /><Metric label="闭环工单" value={String(operational.closedLoopRatePct)} unit="%" change="按已关闭 / 已确认工单统计" tone="metric-cobalt" icon={ClipboardCheck} /><Metric label="有效覆盖" value={operational.effectiveCoveragePct.toFixed(1)} unit="%" change={operational.effectiveCoveragePct >= 95 ? '达到项目目标值 ≥ 95%' : '低于项目目标值 95%'} tone="metric-amber" icon={ScanSearch} /></div>
 
     <div className="readiness-strip">{telemetryCards.map(({ id, label, value, icon: Icon, ...card }) => <button key={id} onClick={() => setTelemetry({ id, label, value, icon: Icon, ...card })}><span><Icon /></span><p><small>{label}</small><strong>{value}</strong></p><ArrowRight /></button>)}</div>
 
