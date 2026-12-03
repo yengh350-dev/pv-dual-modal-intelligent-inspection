@@ -29,6 +29,18 @@
 | [![移动端证据入口](docs/visuals/evidence-mobile.webp)](docs/visuals/evidence-mobile.webp) | [![发电诊断界面](docs/visuals/energy-review.webp)](docs/visuals/energy-review.webp) |
 | 从任务样例直接进入现场双图分析。 | 从两表 CSV 排查少发，关联巡检与工单。[查看时段核对界面](docs/visuals/evidence-time.webp) |
 
+### 双模态证据复核
+
+![双模态证据复核页面，展示热红外与 RGB 滑杆对照和右侧证据质量区](docs/visuals/dual-evidence.webp)
+
+样例界面展示对照交互、候选标注与复核入口。可以通过顶部按钮上传现场双图。
+
+### 视频巡检指挥台
+
+[![视频巡检指挥台，展示视频来源、采样控制及当前帧分析](docs/visuals/video-command.webp)](docs/visuals/video-command.webp)
+
+可接入局域网 HLS、打开巡检录像并采样分析。截图为等待视频接入状态。
+
 [产品演示视频](frontend/public/assets/platform-tour.mp4) · [现场场景演示视频](frontend/public/assets/field-shift.mp4)
 
 ## 双图分析原理
